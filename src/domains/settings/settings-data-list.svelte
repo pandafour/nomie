@@ -1,6 +1,7 @@
 <svelte:options runes={true} />
 
 <script lang="ts">
+  import IconTile from '../../components/icon/icon-tile.svelte'
   import { useStorageSelectMenu } from './settings-functions'
 
   import ListItem from '../../components/list-item/list-item.svelte'
@@ -144,17 +145,11 @@
     <IonIcon icon={ChevronDownOutline} size={14} className="ml-2 text-black dark:text-white" />
   </Button> -->
   <ListItem on:click={showStorageOptions} detail>
-    <span slot="left">
-      {#if $Prefs.storageType === 'local'}
-        🗄
-      {:else if $Prefs.storageType === 'firebase'}
-        ☁️
-      {:else if $Prefs.storageType === 'nomie-server'}
-        ☁️
-      {:else if $Prefs.storageType == 'pouchdb'}
-        🛋
-      {/if}
-    </span>
+    <IconTile
+      slot="left"
+      name={$Prefs.storageType === 'local' ? 'hard-drives' : 'cloud-check'}
+      color={$Prefs.storageType === 'local' ? '#8E8E93' : '#007AFF'}
+    />
     <div class="font-semibold leading-tight">Stored on {storageDetails.name}</div>
     <div class="text-xs text-gray-500 line-clamp-2 leading-tight mt-1">{storageDetails.description}</div>
   </ListItem>

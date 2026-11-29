@@ -1,6 +1,8 @@
 <svelte:options runes={true} />
 
 <script lang="ts">
+  import AppIcon from '../../components/icon/app-icon.svelte'
+  import IconTile from '../../components/icon/icon-tile.svelte'
   import { Prefs } from '../preferences/Preferences'
   import { Lang } from '../../store/lang'
   import ListItem from '../../components/list-item/list-item.svelte'
@@ -12,7 +14,6 @@
   import ToggleSwitch from '../../components/toggle-switch/toggle-switch.svelte'
   import IonIcon from '../../components/icon/ion-icon.svelte'
   import { ChevronDownOutline, ChevronUpOutline } from '../../components/icon/nicons'
-  import NomieAiButton from '../../components/aibutton2/NomieAiButton2.svelte'
   import { showToast } from '../../components/toast/ToastStore'
   import type { AIServiceType } from '../preferences/Preferences'
   import { timeFrames } from '../dashboard2/widget/widget-timeframe'
@@ -146,9 +147,7 @@
 
 <List solo className="mb-4" title={Lang.t('settings.ai', 'AI Integration')} outside>
   <ListItem bottomLine={16}>
-    <span slot="left" class="flex items-center justify-center">
-      <NomieAiButton size="30px" />
-    </span>
+    <IconTile slot="left" name="sparkle" color="#AF52DE" />
     <div class="font-semibold leading-tight">
       {config.enabled ? 'AI Features Enabled' : 'AI Features Disabled'}
     </div>
@@ -174,7 +173,7 @@
     <ListItem bottomLine={16}>
       <div class="w-full py-3 p-3 bg-red-50 dark:bg-red-950 rounded-lg border border-red-200 dark:border-red-800">
         <div class="flex gap-2">
-          <span class="flex-shrink-0 text-lg">⚠️</span>
+          <span class="flex-shrink-0 text-red-600"><AppIcon name="warning" size={20} /></span>
           <div class="flex-grow min-w-0">
             <p class="text-sm font-semibold text-red-900 mb-1">
               API Key Encryption Available
@@ -217,12 +216,12 @@
         {#if config.apiKey}
           {#if isEncrypted}
             <div class="flex items-center gap-2 mb-3 p-2 bg-green-100 dark:bg-green-900 rounded text-green-800 dark:text-green-200 text-xs">
-              <span>✓</span>
+              <AppIcon name="shield-check" size={16} />
               <span>API key is encrypted with your PIN</span>
             </div>
           {:else if $Prefs.usePin}
             <div class="flex items-center gap-2 mb-3 p-2 bg-yellow-100 dark:bg-yellow-900 rounded text-yellow-800 dark:text-yellow-200 text-xs">
-              <span>⚠</span>
+              <AppIcon name="warning" size={16} />
               <span>API key will be encrypted on next save</span>
             </div>
           {/if}

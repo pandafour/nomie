@@ -1,6 +1,7 @@
 <svelte:options runes={true} />
 
 <script lang="ts">
+  import AppIcon from '../../components/icon/app-icon.svelte'
   import { streamQuery, aiState } from './engine.svelte'
   import type { AIResponse } from './profiles/types'
   import { marked } from 'marked'
@@ -127,9 +128,9 @@
 
       // Format error message for OpenRouter account setup
       if (errorMsg.includes('openrouter.ai/settings/credits')) {
-        messages[messageIndex].content = `⚠️ **Account Setup Required**\n\n${errorMsg}`
+        messages[messageIndex].content = `**Account Setup Required**\n\n${errorMsg}`
       } else {
-        messages[messageIndex].content = `❌ Error: ${errorMsg}`
+        messages[messageIndex].content = `Error: ${errorMsg}`
       }
 
       messages[messageIndex].loading = false
@@ -160,7 +161,7 @@
     {#if messages.length === 0}
       <div class="flex items-center justify-center h-full text-center">
         <div>
-          <p class="text-5xl mb-6">💬</p>
+          <p class="mb-6 flex justify-center" style="color:#0a4f80"><AppIcon name="chat-teardrop-dots" size={56} /></p>
           <p class="font-bold text-2xl" style="color: #0a4f80; text-shadow: 0 1px 2px rgba(255, 255, 255, 0.3);">Start a conversation</p>
           <div class="text-base mt-3 font-semibold flex items-center justify-center gap-2 flex-wrap px-4" style="color: #ffffff; text-shadow: 0 1px 3px rgba(10, 79, 128, 0.5);">
             <span>Ask</span>
@@ -218,14 +219,14 @@
         class="ai-send-btn flex-shrink-0"
         title={aiState.loading ? 'Waiting for response...' : 'Send message'}
       >
-        <span class="send-icon">{aiState.loading ? '⏳' : '✉️'}</span>
+        <span class="send-icon flex"><AppIcon name={aiState.loading ? 'hourglass-medium' : 'envelope-simple'} size={22} /></span>
       </button>
     </div>
     {#if aiState.error}
       <div class="mt-3 p-3 rounded-lg bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800">
         <p class="text-red-700 dark:text-red-300 text-sm leading-tight whitespace-pre-wrap">
           {#if aiState.error.includes('openrouter.ai/settings/credits')}
-            <span class="font-semibold block mb-1">🔗 OpenRouter Setup Needed</span>
+            <span class="font-semibold block mb-1">OpenRouter Setup Needed</span>
           {/if}
           {aiState.error}
         </p>

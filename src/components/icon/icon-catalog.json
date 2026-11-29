@@ -1,0 +1,110 @@
+{
+  "_about": "Icons the app can draw. Names are Phosphor icon names (MIT, phosphoricons.com) unless they are custom ones from app-icons.ts. Run `npm run icons` after editing to rebuild app-icons.generated.ts.",
+  "pickerGroups": {
+    "Health": [
+      "sneeze", "virus", "thermometer", "pill", "syringe", "first-aid", "bandaids", "heartbeat", "heart", "stethoscope",
+      "tooth", "eye", "ear", "brain", "bone", "hand", "drop", "drop-half-bottom", "face-mask", "hand-soap",
+      "toilet", "toilet-paper", "bathtub", "shower", "bed", "moon-stars", "head-circuit", "hospital", "baby", "scales"
+    ],
+    "Mood": [
+      "smiley", "smiley-wink", "smiley-meh", "smiley-sad", "smiley-nervous", "smiley-angry", "smiley-x-eyes",
+      "smiley-melting", "smiley-blank", "sunglasses", "heart-break", "hand-heart", "hands-praying", "yin-yang",
+      "sparkle", "fire", "lightning", "confetti", "thumbs-up", "thumbs-down"
+    ],
+    "Food & Drink": [
+      "coffee", "tea-bag", "beer-stein", "beer-bottle", "wine", "champagne", "martini", "brandy", "pint-glass",
+      "orange-slice", "cherries", "carrot", "avocado", "pepper", "bread", "egg", "cheese", "fish", "pizza",
+      "hamburger", "bowl-food", "bowl-steam", "cooking-pot", "fork-knife", "cookie", "cake", "ice-cream", "popcorn",
+      "jar", "grains", "cigarette", "cigarette-slash"
+    ],
+    "Activity": [
+      "person-simple-walk", "person-simple-run", "person-simple-hike", "person-simple-bike", "person-simple-swim",
+      "person-simple-tai-chi", "person-simple-ski", "sneaker", "sneaker-move", "barbell", "boxing-glove", "bicycle",
+      "swimming-pool", "soccer-ball", "basketball", "football", "tennis-ball", "golf", "mountains", "tent", "campfire"
+    ],
+    "Life": [
+      "house", "couch", "broom", "washing-machine", "plant", "flower", "flower-lotus", "flower-tulip", "leaf",
+      "tree", "tree-evergreen", "tree-palm", "sun", "cloud", "cloud-rain", "snowflake", "umbrella", "rainbow",
+      "dog", "cat", "bird", "horse", "paw-print", "butterfly", "bug-beetle", "ghost", "alien", "planet", "rocket"
+    ],
+    "Work & Play": [
+      "laptop", "briefcase", "book-open", "books", "graduation-cap", "pencil", "pen-nib", "paint-brush", "code",
+      "device-mobile", "chat-circle", "envelope", "calendar-blank", "currency-dollar", "wallet", "shopping-cart",
+      "credit-card", "piggy-bank", "coins", "music-notes", "guitar", "piano-keys", "headphones", "microphone",
+      "film-strip", "television", "game-controller", "dice-five", "puzzle-piece", "camera"
+    ],
+    "Travel": ["car", "bus", "train", "airplane", "boat", "motorcycle", "scooter", "taxi", "gas-pump", "map-pin", "globe-hemisphere-west"],
+    "Things": [
+      "users", "user", "hand-waving", "gift", "trophy", "medal", "target", "flag", "star", "check-circle", "timer",
+      "clock", "alarm", "hourglass", "battery-low", "lightbulb", "key", "lock", "tag", "push-pin", "diamond",
+      "flask", "test-tube", "ruler", "skull", "meteor"
+    ]
+  },
+  "ui": [
+    "gear", "magnifying-glass", "text-aa", "palette", "database", "cloud-arrow-up", "cloud-check", "hard-drives",
+    "floppy-disk", "megaphone", "bell-slash", "sliders-horizontal", "rows", "squares-four", "calendar-dots",
+    "watch", "globe", "factory", "plug", "plugs-connected", "lifebuoy", "question", "info", "warning",
+    "warning-circle", "trash", "note-pencil", "notepad", "archive", "package", "folder-open", "file-text",
+    "detective", "chat-teardrop-dots", "robot", "arrows-clockwise", "hash", "list-numbers", "toggle-left",
+    "check-square", "hand-pointing", "chart-bar", "chart-line-up", "trend-up", "lego", "cube", "lock-open",
+    "shield-check", "x", "plus", "smiley-sticker", "calendar", "map-trifold", "tag-simple", "circle-dashed",
+    "cards", "hourglass-medium", "seal-check", "crown", "user-circle", "envelope-simple", "backspace"
+  ],
+  "emoji": {
+    "🤧": "sneeze", "👻": "ghost", "👽": "alien", "👾": "game-controller", "☄": "meteor", "☕": "coffee",
+    "❤": "heart", "💚": "heart", "💖": "heart", "💝": "hand-heart", "🌚": "moon-stars", "🍌": "orange-slice",
+    "🍎": "orange-slice", "🍏": "orange-slice", "🍊": "orange-slice", "🍒": "cherries", "🍵": "tea-bag",
+    "🍷": "wine", "🍹": "martini", "🍸": "martini", "🍺": "beer-stein", "🍻": "beer-stein", "🥂": "champagne",
+    "🍾": "champagne", "🥃": "brandy", "🥤": "pint-glass", "👟": "sneaker", "👢": "sneaker", "💊": "pill",
+    "💧": "drop", "💦": "drop", "💪": "barbell", "🏋": "barbell", "🔎": "magnifying-glass", "🔍": "magnifying-glass",
+    "😉": "smiley-wink", "😌": "smiley", "😊": "smiley", "😀": "smiley", "😃": "smiley", "😄": "smiley",
+    "😁": "smiley", "😂": "smiley", "🙂": "smiley", "🥰": "smiley", "😍": "smiley", "😎": "sunglasses",
+    "😞": "smiley-sad", "😢": "smiley-sad", "😭": "smiley-sad", "☹": "smiley-sad", "🙁": "smiley-sad",
+    "🥲": "smiley-sad", "😐": "smiley-meh", "😑": "smiley-meh", "😶": "smiley-blank", "😬": "smiley-nervous",
+    "😰": "smiley-nervous", "😟": "smiley-nervous", "😡": "smiley-angry", "😠": "smiley-angry",
+    "😵": "smiley-x-eyes", "🫠": "smiley-melting", "🤔": "brain", "😴": "moon-stars", "🥱": "moon-stars",
+    "🚶": "person-simple-walk", "🏃": "person-simple-run", "🚴": "person-simple-bike", "🏊": "person-simple-swim",
+    "🤽": "person-simple-swim", "🧜": "person-simple-swim", "🧘": "person-simple-tai-chi", "⛷": "person-simple-ski",
+    "🚿": "shower", "🛁": "bathtub", "🛌": "bed", "🛏": "bed", "🤑": "currency-dollar", "💰": "currency-dollar",
+    "💵": "currency-dollar", "💸": "wallet", "🥊": "boxing-glove", "🥦": "carrot", "🥕": "carrot", "🥗": "bowl-food",
+    "🦷": "tooth", "🥳": "confetti", "🎉": "confetti", "🍦": "ice-cream", "🍨": "ice-cream", "🌞": "sun",
+    "☀": "sun", "🎱": "target", "🎯": "target", "🥫": "jar", "🍲": "bowl-steam", "🍜": "bowl-steam",
+    "🍩": "cookie", "🍪": "cookie", "🎂": "cake", "🍰": "cake", "🍕": "pizza", "🍔": "hamburger", "🍳": "egg",
+    "🥚": "egg", "🍞": "bread", "🧀": "cheese", "🐟": "fish", "🍿": "popcorn", "🐕": "dog", "🐶": "dog",
+    "🐈": "cat", "🐱": "cat", "🐦": "bird", "🐴": "horse", "🦋": "butterfly", "🐛": "bug-beetle", "🐞": "bug-beetle",
+    "🌵": "plant", "🌱": "plant", "🪴": "plant", "📗": "book-open", "📖": "book-open", "📚": "books",
+    "🏈": "football", "⚽": "soccer-ball", "🏀": "basketball", "🎾": "tennis-ball", "⛳": "golf",
+    "🌸": "flower", "🌷": "flower-tulip", "🌹": "flower", "🌻": "flower", "🍃": "leaf", "🌳": "tree",
+    "🌲": "tree-evergreen", "🌴": "tree-palm", "⛰": "mountains", "🏔": "mountains", "🏕": "tent",
+    "🔥": "fire", "⚡": "lightning", "✨": "sparkle", "⭐": "star", "🌟": "star", "❄": "snowflake",
+    "🌧": "cloud-rain", "☁": "cloud", "☂": "umbrella", "🌈": "rainbow", "🌙": "moon-stars", "🌛": "moon-stars",
+    "🌎": "globe-hemisphere-west", "🌍": "globe", "🌏": "globe", "🗺": "map-trifold", "📍": "map-pin",
+    "🚗": "car", "🚙": "car", "🚌": "bus", "🚆": "train", "✈": "airplane", "⛵": "boat", "🏍": "motorcycle",
+    "🛵": "scooter", "🚕": "taxi", "⛽": "gas-pump", "🧠": "brain", "🫀": "heartbeat", "👁": "eye", "👂": "ear",
+    "🦴": "bone", "✋": "hand", "🤒": "thermometer", "🤢": "smiley-x-eyes", "🤮": "smiley-x-eyes", "🦠": "virus",
+    "💉": "syringe", "🩹": "bandaids", "🩺": "stethoscope", "😷": "face-mask", "🚽": "toilet", "🧻": "toilet-paper",
+    "🧼": "hand-soap", "👶": "baby", "⚖": "scales", "🙏": "hands-praying", "☯": "yin-yang", "💔": "heart-break",
+    "👍": "thumbs-up", "👎": "thumbs-down", "👋": "hand-waving", "🎁": "gift", "🏆": "trophy", "🥇": "medal",
+    "🏅": "medal", "🚩": "flag", "✅": "check-square", "✔": "check-circle", "⏲": "timer", "⏱": "timer",
+    "⏰": "alarm", "🕐": "clock", "⏳": "hourglass-medium", "⌛": "hourglass", "🔋": "battery-low", "💡": "lightbulb",
+    "🔑": "key", "🔐": "lock", "🔒": "lock", "🔓": "lock-open", "🏷": "tag", "📌": "push-pin", "💎": "diamond",
+    "🧪": "test-tube", "⚗": "flask", "📐": "ruler", "📏": "ruler", "💀": "skull", "🪐": "planet", "🚀": "rocket",
+    "💻": "laptop", "💼": "briefcase", "🎓": "graduation-cap", "✏": "pencil", "✍": "note-pencil", "🖊": "pen-nib",
+    "🎨": "paint-brush", "📱": "device-mobile", "📲": "device-mobile", "💬": "chat-circle", "✉": "envelope",
+    "📧": "envelope", "📅": "calendar-blank", "🗓": "calendar-blank", "📆": "calendar-dots", "🛒": "shopping-cart",
+    "💳": "credit-card", "🐷": "piggy-bank", "🪙": "coins", "🎵": "music-notes", "🎶": "music-notes",
+    "🎸": "guitar", "🎹": "piano-keys", "🎧": "headphones", "🎤": "microphone", "🎬": "film-strip",
+    "📺": "television", "🎮": "game-controller", "🎲": "dice-five", "🧩": "puzzle-piece", "📷": "camera",
+    "📸": "camera", "👥": "users", "👤": "user", "🧑": "user", "😺": "cat", "🍽": "fork-knife", "🍴": "fork-knife",
+    "🥘": "cooking-pot", "🌶": "pepper", "🥑": "avocado", "🥩": "fork-knife", "🍗": "fork-knife", "🍣": "fish",
+    "🥛": "pint-glass", "🧃": "pint-glass", "🍼": "baby", "🚬": "cigarette", "🚭": "cigarette-slash",
+    "🏠": "house", "🏡": "house", "🛋": "couch", "🧹": "broom", "🧺": "washing-machine", "🔌": "plug",
+    "🏭": "factory", "🆘": "lifebuoy", "🛟": "lifebuoy", "🗄": "hard-drives", "💾": "floppy-disk",
+    "📢": "megaphone", "📣": "megaphone", "🐭": "rows", "⌚": "watch", "🧊": "cube", "🧱": "lego", "🧢": "circle-dashed",
+    "🤷": "circle-dashed", "📦": "package", "🗂": "folder-open", "📝": "note-pencil", "🕵": "detective",
+    "🗑": "trash", "⚠": "warning", "❌": "x", "➕": "plus", "🪞": "cards", "🐣": "sparkle", "🐘": "smiley-sticker",
+    "☝": "hand-pointing", "🔄": "arrows-clockwise", "♻": "arrows-clockwise", "🔢": "hash", "🎚": "sliders-horizontal",
+    "🎳": "list-numbers", "🎛": "sliders-horizontal", "🛠": "sliders-horizontal", "📊": "chart-bar", "📈": "chart-line-up",
+    "🏃‍": "person-simple-run", "🧍": "user", "👑": "crown", "🪪": "user-circle", "🎈": "confetti", "🎃": "ghost"
+  }
+}

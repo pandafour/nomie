@@ -1,6 +1,7 @@
 <svelte:options runes={true} />
 
 <script lang="ts">
+  import ScoreIcon from '../../../components/icon/score-icon.svelte'
   import dayjs from 'dayjs'
 
   import Badge from '../../../components/badge/badge.svelte'
@@ -179,11 +180,10 @@
       <strong>Score</strong>
 
       <div slot="right">
-        {usage.getTotalScore($TrackerStore)}
-        {getEmojiFromScore(
-          usage.getTotalScore($TrackerStore) > 0 ? 1 : usage.getTotalScore($TrackerStore) < 0 ? -1 : 0,
-          true
-        )}
+        <span class="inline-flex items-center gap-1">
+          {usage.getTotalScore($TrackerStore)}
+          <ScoreIcon score={usage.getTotalScore($TrackerStore) > 0 ? 1 : usage.getTotalScore($TrackerStore) < 0 ? -1 : 0} size={18} />
+        </span>
       </div>
     </ListItem>
   </List>

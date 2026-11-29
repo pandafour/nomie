@@ -1,6 +1,7 @@
 <svelte:options runes={true} />
 
 <script lang="ts">
+  import ScoreIcon from '../../../components/icon/score-icon.svelte'
   import { Prefs } from './../../preferences/Preferences'
   import MagnetSolid from './../../../n-icons/MagnetSolid.svelte'
   // Utils
@@ -197,7 +198,7 @@
         >
           <div title="Select Score for this note" class="w-full text-center" style="width:100%;">
             <div class="value w-10">
-              {updateTrigger >= 0 ? getEmojiFromScore(workingLog.score).emoji : ''}
+              {#if updateTrigger >= 0}<ScoreIcon score={workingLog.score} size={24} />{/if}
             </div>
           </div>
         </MenuInline>

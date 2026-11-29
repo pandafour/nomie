@@ -1,6 +1,7 @@
 <svelte:options runes={true} />
 
 <script lang="ts">
+  import AppIcon from '../icon/app-icon.svelte'
   import IonIcon from './../icon/ion-icon.svelte'
   import { createEventDispatcher } from 'svelte'
   import is from '../../utils/is/is'
@@ -131,11 +132,11 @@
         {:else if value && !hideValue}
           {#if id.includes('habit')}
             {#if value < -0.5}
-            <span class="value">👎</span>
+            <span class="value"><AppIcon name="thumbs-down" size="0.9em" /></span>
             {:else if value <0.3}
-            <span class="value">🤙</span>
+            <span class="value"><AppIcon name="hand" size="0.9em" /></span>
             {:else}
-            <span class="value">👍</span>
+            <span class="value"><AppIcon name="thumbs-up" size="0.9em" /></span>
             {/if}
           
           {:else}

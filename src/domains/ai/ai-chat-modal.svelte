@@ -43,7 +43,7 @@
       </Button>
     </div>
     <div class="header-title">
-      💬 Chat with
+      Chat with
       <img src="/images/nomie-words.svg" alt="Nomie" class="header-nomie-logo" />
     </div>
     <div style="flex-shrink: 0; width: 60px;" />

@@ -15,7 +15,7 @@
       </p>
     {:else}
       <p class="text-2xl leading-none font-extrabold  text-center md:text-3xl text-black dark:text-white">
-        👋 Nomie has been updated.
+        Nomie has been updated.
       </p>
     {/if}
     <div>

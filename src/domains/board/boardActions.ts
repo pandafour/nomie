@@ -84,7 +84,7 @@ export const createNewBoard = async () => {
       'Tabs help you organize your trackables into logical groups.'
     )}`,
     {
-      placeholder: `${Lang.t('board.board-input-placeholder', 'Tab name or Emoji 👍')}`,
+      placeholder: `${Lang.t('board.board-input-placeholder', 'Tab name')}`,
     }
   )
   if (res) {
@@ -620,6 +620,7 @@ export const getPositivityButtons = (currentScore: number = 0, onSelect?: Functi
       return {
         title: `${pos.label}`,
         emoji: pos.emoji,
+        emojiColor: pos.color,
         checked: currentScore == pos.score,
         click() {
           if (onSelect) onSelect(pos)

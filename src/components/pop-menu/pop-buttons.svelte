@@ -93,7 +93,7 @@
             {#if button.icon}
               <IonIcon icon={button.icon} className="text-gray-500" />
             {:else if button.emoji}
-              <Avatar emoji={button.emoji} size={42} />
+              <Avatar emoji={button.emoji} color={button.emojiColor} size={42} />
             {/if}
           </div>
           {#if button.right}

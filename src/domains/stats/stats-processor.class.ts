@@ -196,17 +196,17 @@ class StatsProcessor implements IStats {
     if (score > 0) {
       return {
         score,
-        emoji: '😄',
+        emoji: 'icon:smiley',
       }
     } else if (score < 0) {
       return {
         score,
-        emoji: '😞',
+        emoji: 'icon:smiley-sad',
       }
     } else {
       return {
         score: 0,
-        emoji: '😐',
+        emoji: 'icon:smiley-meh',
       }
     }
   }

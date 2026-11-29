@@ -1,6 +1,7 @@
 <svelte:options runes={true} />
 
 <script lang="ts">
+  import Avatar from '../../../components/avatar/avatar.svelte'
   import { createEventDispatcher } from 'svelte'
   import BackdropModal from '../../../components/backdrop/backdrop-modal.svelte'
   import Button from '../../../components/button/button.svelte'
@@ -22,7 +23,7 @@
 <BackdropModal mainClass="bg-gray-200 dark:bg-gray-800">
   <div class="setup-content">
     <div class="plugin-icon">
-      {plugin.emoji}
+      <Avatar emoji={plugin.emoji || 'icon:plug'} size={48} />
     </div>
 
     <h2 class="plugin-name">

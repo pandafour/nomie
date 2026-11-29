@@ -1,6 +1,7 @@
 <svelte:options runes={true} />
 
 <script lang="ts">
+  import IconTile from '../../components/icon/icon-tile.svelte'
   import { navigate } from '../../vendor/svelte-navigator'
 
   import SettingsTweakList from './settings-tweak-list.svelte'
@@ -97,7 +98,7 @@
       })
       showToast({
         type: 'success',
-        message: '🎁  Secret Beta Features Unlocked',
+        message: 'Secret Beta Features Unlocked',
       })
     },
     locations() {
@@ -197,7 +198,7 @@
             {#if !$GoalStore?.length}
               <List solo className="mt-4">
                 <ListItem detail clickable on:click={() => navigate('/goals')} title="Goals">
-                  <span slot="left">🎯</span>
+                  <IconTile slot="left" name="target" color="#FF3B30" />
                 </ListItem>
               </List>
             {/if}
@@ -205,10 +206,10 @@
             <!-- Sign-in and Register Block  -->
             <List solo className="mt-4">
               <ListItem detail bottomLine={16} on:click={() => openPluginsModal()} title="Manage Plugins">
-                <span slot="left">🔌</span>
+                <IconTile slot="left" name="plugs-connected" color="#5856D6" />
               </ListItem>
               <ListItem clickable on:click={toggleshowplugins}>
-                <span slot="left">🔌</span>
+                <IconTile slot="left" name="plug" color="#8E8E93" />
                 <div slot="right">
                   {#if showplugins}
                     <span><IonIcon icon={ChevronUpOutline} size={16} /></span>
@@ -226,19 +227,19 @@
 
             <List solo className="mt-4">
               <ListItem detail bottomLine={16} on:click={() => openLocationModal()} title="Locations">
-                <span slot="left">📍</span>
+                <IconTile slot="left" name="map-pin" color="#34C759" />
               </ListItem>
             </List>
             
             <List solo className="mt-4">
               <ListItem detail bottomLine={16} on:click={() => openPointersModal()} title="Pointers">
-                <span slot="left">🏷</span>
+                <IconTile slot="left" name="tag" color="#FF9500" />
               </ListItem>
               </List>
 
             <List solo className="mt-4">
               <ListItem detail bottomLine={16} on:click={() => openTemplateManager()} title="Templates">
-                <span slot="left">🏭</span>
+                <IconTile slot="left" name="squares-four" color="#AF52DE" />
               </ListItem>
             </List>
 
@@ -270,7 +271,7 @@
 
             <List solo className="mt-4">
               <ListItem title={Lang.t('general.questions', 'Questions')} detail>
-                <span slot="left">🆘</span>
+                <IconTile slot="left" name="lifebuoy" color="#FF2D55" />
                 <div slot="right">
                   <a href={`mailto:${config.support_email}?subject=Nomie ${AppVersion} `}>
                     <Badge pad className="bg-gray-300 text-black">Email</Badge>
@@ -321,7 +322,7 @@
   }
 
   body[data-path='/settings'] .woot-widget-bubble:before {
-    content: 'Need Help? 🛟';
+    content: 'Need Help?';
   }
   body .woot-widget-bubble {
     height: 32px !important;

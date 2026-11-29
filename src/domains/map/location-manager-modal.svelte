@@ -174,7 +174,7 @@
 
     if (loc) {
       if (!loc.name) {
-        let name = await Interact.prompt('📍 Name this location', null, {
+        let name = await Interact.prompt('Name this location', null, {
           value: loc.name,
         })
         loc.name = name

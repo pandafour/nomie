@@ -95,7 +95,7 @@ import Divider from '../divider/divider.svelte'
               {#if button.icon}
                 <IonIcon icon={button.icon} className="text-black dark:text-white" size={accessorySize} />
               {:else if button.emoji}
-                <Avatar emoji={button.emoji} size={compact ? 22 : 32} />
+                <Avatar emoji={button.emoji} color={button.emojiColor} size={compact ? 22 : 32} />
               {/if}
             </div>
           </button>

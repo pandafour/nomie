@@ -5,15 +5,22 @@
   import { initials } from '../../utils/text/text'
   import { strToColor } from '../dymoji/dymoji'
   import emojiCount from '../../modules/emoji-count/emoji-count'
+  import AppIcon from '../icon/app-icon.svelte'
+  import { iconFor } from '../icon/app-icons'
 
   const { size = 32, label = undefined, src = undefined, emoji = undefined, transparent = false, style = '', color = undefined, circle = false, className = '' } = $props<{ size?: number; label?: string; src?: string; emoji?: string; transparent?: boolean; style?: string; color?: string; circle?: boolean; className?: string }>()
 
   const dispatch = createEventDispatcher()
 
+  // Emoji are drawn as icons wherever there's a match ("icon:wind", or a mapped emoji like 🤧)
+  const icon = $derived(src && src.length ? undefined : iconFor(emoji))
+
   let styles = $derived.by(() => {
     const arr: Array<string> = [`--avatar-size:${size}px`, `height:${size}px; min-width:${size}px; width:${size}px`]
     if (src && src.length) {
       arr.push(`background-image:url(${src})`)
+    } else if (icon) {
+      arr.push(color ? `color:${color}` : 'color:inherit')
     } else if (emoji && emoji.length) {
       if (color) {
         arr.push(`color:${color}`)
@@ -30,6 +37,8 @@
     const arr: Array<string> = [className]
     if (src && src.length) {
       arr.push('src')
+    } else if (icon) {
+      arr.push('avatar-icon')
     } else if (emoji && emoji.length) {
       arr.push('emoji')
     } else if (label && label.length) {
@@ -52,13 +61,13 @@
 </script>
 
 <div
-  class="n-avatar {emoji ? `emolen-${emojiCount(emoji)}` : 'no-emoji'}
+  class="n-avatar {emoji && !icon ? `emolen-${emojiCount(emoji)}` : 'no-emoji'}
   {size}
   {classList.join(' ')}"
   style={`${styles.join('; ')}; ${style}`}
   on:click|preventDefault={click}
 >
-  {#if emoji}{emoji}{:else if label && !src}{initials(label)}{/if}
+  {#if icon}<AppIcon name={icon} size={Math.round(size * 0.92)} />{:else if emoji}{emoji}{:else if label && !src}{initials(label)}{/if}
 </div>
 
 <style lang="postcss" global>
@@ -98,6 +107,10 @@
     font-size: calc(var(--avatar-size) * 1);
     box-shadow: none;
     white-space: nowrap;
+    overflow: visible;
+  }
+  .n-avatar.avatar-icon {
+    box-shadow: none;
     overflow: visible;
   }
   .n-avatar.src {

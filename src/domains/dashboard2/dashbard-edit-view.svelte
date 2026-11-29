@@ -1,6 +1,7 @@
 <svelte:options runes={true} />
 
 <script lang="ts">
+  import Avatar from '../../components/avatar/avatar.svelte'
 
 
   import { onMount } from 'svelte'
@@ -114,7 +115,7 @@
         {/if}
         <div class="text-gray-500 text-sm">
         {#if item.type == "plugin"}
-          <span class="text-2xl">{allWidgetTypes.find((a) => a.data && a.data.pluginId === item.data.pluginId)?.emoji}</span>
+          <Avatar emoji={allWidgetTypes.find((a) => a.data && a.data.pluginId === item.data.pluginId)?.emoji || 'icon:plug'} size={22} />
           <span> {allWidgetTypes.find((a) => a.data && a.data.pluginId === item.data.pluginId)?.label}</span>
         {:else}
           {allWidgetTypes.find((a) => a.id === item.type)?.label}

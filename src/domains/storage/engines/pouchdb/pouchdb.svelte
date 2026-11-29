@@ -2,6 +2,7 @@
 
 <script lang="ts">
   import { onMount } from 'svelte'
+  import IconTile from '../../../../components/icon/icon-tile.svelte'
   import ListItem from '../../../../components/list-item/list-item.svelte'
   import Input from '../../../../components/input/input.svelte'
   import NSpinner from '../../../../components/spinner/spinner.svelte'
@@ -129,7 +130,7 @@
     getConnectionURL(mask = false) {
       // Remove Password with Stars
       let dotted = (str) => {
-        return '🔑'
+        return '••••'
         // return str;
       }
       // Parse the current URL
@@ -219,7 +220,7 @@
           isOpen = !isOpen
         }}
       >
-        <div slot="left" class={!state.syncEnabled ? 'opacity-20' : ''}>♻️</div>
+        <IconTile slot="left" name="arrows-clockwise" color="#34C759" className={!state.syncEnabled ? 'opacity-30' : ''} />
         <div class="line-clamp-1 text-xs text-gray-500">{connectionString}</div>
         <div slot="right">
           <ToggleSwitch

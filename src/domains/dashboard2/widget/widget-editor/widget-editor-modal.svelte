@@ -401,7 +401,7 @@
             {/if}
           </div>
           {#each pluginWidgets as pluginWidget}
-            <option value={pluginWidget.widgetid}>{pluginWidget.emoji} {pluginWidget.name}</option>
+            <option value={pluginWidget.widgetid}>{pluginWidget.name}</option>
           {/each}
         </Input>
         <div class="text-gray-500 leading-tight px-4 text-sm pb-4">Select your Widget for this Plugin</div>

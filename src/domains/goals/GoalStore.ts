@@ -108,7 +108,7 @@ export const loadGoalsForToday = async (
   // Update the Score Store
   // GoalScoreStore.update((s) => [successes, total])
   const showSuccess = (goal: GoalClass) => {
-    showToast({ type: 'success', message: `🎉 Congrats! You met your ${goal.tag} goal!` })
+    showToast({ type: 'success', message: `Congrats! You met your ${goal.tag} goal!` })
     showConfetti()
   }
   const showFailure = (goal) => {

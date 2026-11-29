@@ -345,7 +345,7 @@ export default {
       'create-custom-tracker': 'Add New Tracker',
       'browse-starter-trackers': 'Browse Library',
       'add-a-board': 'Add a Tab',
-      'board-input-placeholder': 'Tab name or Emoji 👍',
+      'board-input-placeholder': 'Tab name',
       'last-used': 'Last used',
       'sort-tabs': 'Sort Tabs',
     },

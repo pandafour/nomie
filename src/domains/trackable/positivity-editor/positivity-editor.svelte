@@ -137,13 +137,13 @@
       >
         <div slot="left" class="pt-3 text-black dark:text-white">
           {#if showNeutral}
-            <div class="pl-2">😐 {Lang.t('tracker.neutral', 'Neutral')}</div>
+            <div class="pl-2">{Lang.t('tracker.neutral', 'Neutral')}</div>
           {/if}
         </div>
         {#each appConfig.positivity as positivity}
-          <option value={`${positivity.score}`}>{positivity.emoji} {positivity.label}</option>
+          <option value={`${positivity.score}`}>{positivity.label}</option>
         {/each}
-        <option value="custom">🛠 {Lang.t('general.customize', ' Custom')}</option>
+        <option value="custom">{Lang.t('general.customize', 'Custom')}</option>
       </NInput>
     {/key}
     {#if tracker.score === 'custom'}

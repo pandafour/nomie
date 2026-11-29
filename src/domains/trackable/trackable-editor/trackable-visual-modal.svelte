@@ -10,7 +10,7 @@
   import Button from '../../../components/button/button.svelte'
 
   import ColorPicker from '../../../components/color-picker/color-picker.svelte'
-  import EmojiSelector from '../../../components/emoji-selector/EmojiSelector.svelte'
+  import IconPicker from '../../../components/icon/icon-picker.svelte'
   import IonIcon from '../../../components/icon/ion-icon.svelte'
   import Input from '../../../components/input/input.svelte'
   import List from '../../../components/list/list.svelte'
@@ -38,13 +38,6 @@
     ready = false
     await wait(2)
     ready = true
-  }
-
-  const manualEmoji = () => {
-    const multiEmoji = prompt('Want multiple emojis? Do it here:', trackable.emoji)
-    if (multiEmoji) {
-      trackable.emoji = multiEmoji
-    }
   }
 
   const removeImage = () => {
@@ -92,7 +85,7 @@
         id="visualizer-btn-group"
         buttons={[
           {
-            label: 'Emoji',
+            label: 'Icon',
             active: emojiOrColor === 'emoji',
             click() {
               emojiOrColor = 'emoji'
@@ -119,15 +112,7 @@
     <section aria-label="Preview" class="px-4 py-2">
       <div class="p-4 text-center rounded-lg relative" style="background-color:{color}">
         {#if ready}
-          <Avatar
-            {emoji}
-            on:click={() => {
-              manualEmoji()
-            }}
-            src={avatar}
-            className="bg-white p-5 rounded-xl shadow-lg"
-            size={80}
-          />
+          <Avatar {emoji} {color} src={avatar} className="bg-white p-5 rounded-xl shadow-lg" size={80} />
         {/if}
 
         {#if avatar}
@@ -146,9 +131,11 @@
     </section>
   </header>
   {#if emojiOrColor === 'emoji'}
-    <EmojiSelector
-      on:emoji={(evt) => {
-        emoji = evt.detail
+    <IconPicker
+      value={emoji}
+      {color}
+      onSelect={(value) => {
+        emoji = value
       }}
     />
   {:else if emojiOrColor === 'color'}

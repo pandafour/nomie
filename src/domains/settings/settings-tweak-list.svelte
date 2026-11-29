@@ -1,6 +1,7 @@
 <svelte:options runes={true} />
 
 <script lang="ts">
+  import IconTile from '../../components/icon/icon-tile.svelte'
   import ListItem from '../../components/list-item/list-item.svelte'
 
   import NToggle from '../../components/toggle-switch/toggle-switch.svelte'
@@ -49,7 +50,7 @@
 
   <!-- firstDayOfWeek -->
   <ListItem bottomLine={42} title={Lang.t('settings.unit-system,', 'Units')}>
-    <Avatar slot="left" emoji="📐" className="-ml-1 mr-2" size={22} />
+    <IconTile slot="left" name="ruler" color="#A2845E" />
     <div slot="right">
       <ButtonGroup
         buttons={[
@@ -73,7 +74,7 @@
   </ListItem>
 
   <ListItem bottomLine={42} title={Lang.t('settings.week-starts', 'Week Starts')}>
-    <Avatar slot="left" emoji="🗓" className="-ml-1 mr-2" size={22} />
+    <IconTile slot="left" name="calendar-blank" color="#FF3B30" />
     <div slot="right">
       <ButtonGroup
         bind:value={$Prefs.weekStarts}
@@ -92,7 +93,7 @@
   </ListItem>
 
   <ListItem bottomLine={42} title={Lang.t('settings.24-hour-clock', '24 hour clock')}>
-    <Avatar slot="left" emoji="⌚️" className="-ml-1 mr-2" size={22} />
+    <IconTile slot="left" name="clock" color="#8E8E93" />
     <div slot="right">
       <NToggle title="24 Hour Mode" bind:value={$Prefs.use24hour} />
     </div>
@@ -100,7 +101,7 @@
 
   <!-- Language -->
   <ListItem bottomLine={42} title={Lang.t('settings.language', 'Language')}>
-    <Avatar slot="left" emoji="🌎" className="-ml-1 mr-2" size={22} />
+    <IconTile slot="left" name="globe-hemisphere-west" color="#007AFF" />
     <div slot="right">
       <select
         title="Select a Language"

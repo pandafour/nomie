@@ -6,9 +6,9 @@ import logsToTrackableUsage from '../usage/usage-utils'
 export type IFocusUnit = 'mind' | 'body' | 'spirit'
 
 export const focusTypes: Array<IFocus> = [
-  { id: 'mind', label: 'Mind', emoji: '🧠', color: '#087E8B' },
-  { id: 'body', label: 'Body', emoji: '🫀', color: '#EB5E55' },
-  { id: 'spirit', label: 'Spirit', emoji: '👻', color: '#FFB400' },
+  { id: 'mind', label: 'Mind', emoji: 'icon:brain', color: '#087E8B' },
+  { id: 'body', label: 'Body', emoji: 'icon:heartbeat', color: '#EB5E55' },
+  { id: 'spirit', label: 'Spirit', emoji: 'icon:sparkle', color: '#FFB400' },
 ]
 
 export type IFocus = {

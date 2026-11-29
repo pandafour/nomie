@@ -48,7 +48,7 @@
 
       <div slot="main" class="flex items-center justify-center gap-2 relative z-10">
         <Text bold size="md" className="text-white dark:text-gray-100">
-          💬 Chat with
+          Chat with
         </Text>
         <img src="/images/nomie-words.svg" alt="Nomie" class="header-nomie-logo" />
       </div>

@@ -30,7 +30,7 @@
   import { getAwardChain, giveAward } from '../../awards/AwardsStore'
   import { removeTrackableFromNomie } from '../../board/boardActions'
 
-  import { randomEmoji } from '../../tracker/editor/TrackerEditorStore'
+  import { randomIconValue } from '../../../components/icon/app-icons'
 
   import { downloadTrackables, strToTagSafe } from '../trackable-utils'
   import { Trackable } from '../Trackable.class'
@@ -85,7 +85,7 @@
       }
 
       if (!ogTag && !workingTrackable.emoji) {
-        workingTrackable.emoji = randomEmoji()
+        workingTrackable.emoji = randomIconValue()
         workingTrackable.color = randomColor()
       }
 
@@ -287,7 +287,7 @@
     <section class="label-emoji-color filler overflow-y-auto  px-4 dark:text-gray-200 py-4 bg-gray-50 dark:bg-black mb-4">
       <div class="visuals-editor flex items-center space-x-4">
         <button
-          class="bg-primary-500 w-20 h-20 stiff"
+          class="bg-primary-500 w-20 h-20 stiff flex items-center justify-center"
           style="border-radius:33%; {workingTrackable.color
             ? `background-color:${workingTrackable.color} !important;`
             : ''}"
@@ -303,7 +303,7 @@
           }}
         >
           {#key workingTrackable}
-            <TrackableAvatar trackable={workingTrackable} size={64} />
+            <TrackableAvatar trackable={workingTrackable} size={56} style="color:#fff" />
           {/key}
         </button>
 

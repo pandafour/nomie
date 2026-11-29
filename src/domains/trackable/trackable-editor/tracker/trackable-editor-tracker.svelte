@@ -1,6 +1,7 @@
 <svelte:options runes={true} />
 
 <script lang="ts">
+  import Avatar from '../../../../components/avatar/avatar.svelte'
   import { wait } from '../../../../utils/tick/tick'
   import { untrack } from 'svelte'
 
@@ -642,7 +643,7 @@
                 ? 'ring-2 ring-primary-500 dark:text-white font-bold'
                 : 'dark:text-gray-300'}"
             >
-              <span class="mr-3 -ml-1">{focus.emoji}</span>
+              <span class="mr-2 -ml-1 flex"><Avatar emoji={focus.emoji} color={focus.color} size={20} /></span>
               <span class="text-sm">{focus.label}</span>
             </button>
           {/each}

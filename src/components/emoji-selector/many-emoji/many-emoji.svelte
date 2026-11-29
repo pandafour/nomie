@@ -1,14 +1,15 @@
 <svelte:options runes={true} />
 
 <script lang="ts">
-
+  import AppIcon from '../../icon/app-icon.svelte'
+  import { iconFor } from '../../icon/app-icons'
 
   const { emojis, size, className } = $props()
 </script>
 
 <div class="many-emoji {className}" style="--size:{size}px">
   {#each emojis as emoji}
-    <span>{emoji}</span>
+    <span class="flex items-center justify-center">{#if iconFor(emoji)}<AppIcon name={iconFor(emoji)} size={Math.round(size * 0.34)} />{:else}{emoji}{/if}</span>
   {/each}
 </div>
 

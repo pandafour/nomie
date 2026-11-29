@@ -1,6 +1,7 @@
 <svelte:options runes={true} />
 
 <script lang="ts">
+  import Avatar from '../../../../components/avatar/avatar.svelte'
   import type { TrackableUsage } from '../../../usage/trackable-usage.class'
   import type { WidgetClass } from '../widget-class'
   import math from '../../../../utils/math/math'
@@ -47,7 +48,7 @@
     {#if datacheck}
       <!-- start pie chart -->    
 <div class="piechart" style=" --param-1: '{param1}'; --param-2: '{param2}'; --perc-1: {percentage1}%; --perc-2: {percentage2}%">
-	<span class="name">{usage.trackable.tracker?.emoji}</span>
+	<span class="name"><Avatar emoji={usage.trackable.tracker?.emoji} color={usage.trackable.tracker?.color} size={28} /></span>
 </div>
 <!-- end pie chart -->
 

@@ -1,6 +1,7 @@
 <svelte:options runes={true} />
 
 <script lang="ts">
+  import Avatar from '../../components/avatar/avatar.svelte'
 import { openTrackableEditor } from '../trackable/trackable-editor/TrackableEditorStore'
 
 
@@ -19,7 +20,7 @@ import { openTrackableEditor } from '../trackable/trackable-editor/TrackableEdit
       pointer
     )
   }}>
-    {pointer.ptr.emoji} {pointer.ptr.label}
+    <span class="inline-flex items-center gap-1"><Avatar emoji={pointer.ptr.emoji} color={pointer.ptr.color} size={18} />{pointer.ptr.label}</span>
     {#if pointer.ptr.reminder && new Date(pointer.ptr.reminderdate) < new Date()}
     <span class="relative top-0 end-0 inline-flex items-center py-0.3 px-0.5 rounded-full text-xxs font-small transform -translate-y-1/2 translate-x-1/2 border border-gray-400 bg-red-500 text-red-500">✓</span>
   {:else if pointer.ptr.reminder && new Date(pointer.ptr.reminderdate) >= new Date()}

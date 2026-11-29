@@ -69,7 +69,7 @@ interval = setInterval(async () => {
   <div class="install-backdrop" style="z-index:8999">
     <div class="pwa-toast" role="alert">
       <div class="px-2 pb-2 mb-2 text-lg font-medium leading-snug text-black message">
-          <h1 class="mb-2 text-2xl font-bold text-black">⚠️ Reminders!</h1>
+          <h1 class="mb-2 text-2xl font-bold text-black">Reminders</h1>
           <p>Some reminders are overdue. Would you like to manage your reminders?</p>
       </div>
 

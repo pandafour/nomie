@@ -1,6 +1,7 @@
 <svelte:options runes={true} />
 
 <script lang="ts">
+  import IconTile from '../../components/icon/icon-tile.svelte'
   import capitalize from 'lodash/capitalize'
   import ListItem from '../../components/list-item/list-item.svelte'
   import ToggleSwitch from '../../components/toggle-switch/toggle-switch.svelte'
@@ -14,17 +15,12 @@
   import List from '../../components/list/list.svelte'
   import { Prefs, setDocumentTheme, type ThemeTypes } from '../preferences/Preferences'
 
-  import Avatar from '../../components/avatar/avatar.svelte'
   import ButtonGroup from '../../components/button-group/button-group.svelte'
   import Button from '../../components/button/button.svelte'
   import { Device, setFontSize } from '../../store/device-store'
   import { openPinLock } from '../pin-lock/pin-helper'
   import { showToast } from '../../components/toast/ToastStore'
-  import IonIcon from '../../components/icon/ion-icon.svelte'
 
-  import AllBoardIcon from '../../n-icons/board-tab-icons/AllBoardIcon.svelte'
-  import PeopleBoardIcon from '../../n-icons/board-tab-icons/PeopleBoardIcon.svelte'
-  import ContextBoardIcon from '../../n-icons/board-tab-icons/ContextBoardIcon.svelte'
   import SelectPop from '../../select-pop/select-pop.svelte'
 
   const themes: Array<ThemeTypes> = ['light', 'dark', 'auto']
@@ -56,14 +52,14 @@
           $Prefs.usePin = undefined
         } else {
           $Prefs.usePin = pin
-          showToast({ message: '🔐 Pin Enabled' })
+          showToast({ message: 'Pin Enabled' })
         }
       } else {
         let confirmDisable = await Interact.confirm(' Disable Pin?')
         if (confirmDisable) {
           $Prefs.usePin = undefined
           hasPin = false
-          showToast({ message: '🔓 Pin Disabled' })
+          showToast({ message: 'Pin Disabled' })
         }
       }
     },
@@ -133,7 +129,7 @@
 <div class="mb-4" />
 <List solo>
   <ListItem bottomLine={52} title={Lang.t('settings.theme', 'Theme')}>
-    <Avatar slot="left" className="-ml-1 mr-2" emoji="💡" size={22} />
+    <IconTile slot="left" name="palette" color="#5856D6" />
     <div slot="right">
       <SelectPop
         id="theme"
@@ -170,7 +166,7 @@
   </ListItem>
 
   <ListItem bottomLine={52} title={Lang.t('settings.font-size', 'Font Size')}>
-    <Avatar slot="left" className="-ml-1 mr-2" emoji="🔎" size={22} />
+    <IconTile slot="left" name="text-aa" color="#007AFF" />
     <div slot="right">
       <ButtonGroup style="width:170px;">
         {#each ['xs', 'sm', 'md', 'lg', 'xl'] as size}
@@ -200,19 +196,19 @@
 
 <List solo>
   <ListItem bottomLine={52} title={Lang.t('settings.show-all-board', 'Show All Board')}>
-    <IonIcon icon={AllBoardIcon} slot="left" size={22} className="-ml-1 mr-2" />
+    <IconTile slot="left" name="squares-four" color="#30B0C7" />
     <div slot="right">
       <ToggleSwitch bind:value={$Prefs.allBoard} title="Toggle People Board" />
     </div>
   </ListItem>
   <ListItem bottomLine={52} title={Lang.t('settings.show-people-board', 'Show People Board')}>
-    <IonIcon icon={PeopleBoardIcon} slot="left" size={22} className="-ml-1 mr-2" />
+    <IconTile slot="left" name="users" color="#34C759" />
     <div slot="right">
       <ToggleSwitch bind:value={$Prefs.peopleBoard} title="Toggle People Board" />
     </div>
   </ListItem>
   <ListItem bottomLine={52} title={Lang.t('settings.show-context-board', 'Show Context Board')}>
-    <IonIcon icon={ContextBoardIcon} slot="left" size={22} className="-ml-1 mr-2" />
+    <IconTile slot="left" name="lightbulb" color="#FFCC00" />
     <div slot="right">
       <ToggleSwitch bind:value={$Prefs.contextBoard} title="Toggle Context Board" />
     </div>
@@ -222,21 +218,21 @@
 <div class="mb-4" />
 <List solo>
   <ListItem bottomLine={52} title={Lang.t('settings.small-tracker-buttons', 'Compact Trackers')}>
-    <Avatar slot="left" className="-ml-1 mr-2" emoji="🐭" size={22} />
+    <IconTile slot="left" name="rows" color="#8E8E93" />
     <div slot="right">
       <ToggleSwitch bind:value={$Prefs.compactTrackers} title="Compact Tracker Buttons" />
     </div>
   </ListItem>
 
   <ListItem bottomLine={52} title={Lang.t('settings.hide-backup-reminder', 'Hide Backup Reminder')}>
-    <Avatar slot="left" className="-ml-1 mr-2" emoji="💾" size={22} />
+    <IconTile slot="left" name="floppy-disk" color="#34C759" />
     <div slot="right">
       <ToggleSwitch bind:value={$Prefs.hideBackupMessage} title="Hide Backup Message" />
     </div>
   </ListItem>
 
   <ListItem bottomLine={52} title={Lang.t('settings.hide-message-notifications', 'Hide Message Alerts')}>
-    <Avatar slot="left" className="-ml-1 mr-2" emoji="📢" size={22} />
+    <IconTile slot="left" name="bell-slash" color="#FF9500" />
     <div slot="right">
       <ToggleSwitch bind:value={$Prefs.hideMessages} title="Hide Nomie Messages" />
     </div>

@@ -1,6 +1,8 @@
 <svelte:options runes={true} />
 
 <script lang="ts">
+  import ScoreIcon from '../../components/icon/score-icon.svelte'
+  import Avatar from '../../components/avatar/avatar.svelte'
   import ListItem from '../../components/list-item/list-item.svelte'
   import math from '../../utils/math/math'
   import { Lang } from '../../store/lang'
@@ -14,8 +16,7 @@
     return value
   }
   function getScore() {
-    let score = stats._stats.getScore()
-    return `${score.score} ${score.emoji}`
+    return stats._stats.getScore()
   }
 
   const { stats, trackable } = $props()
@@ -52,7 +53,10 @@
       </ListItem>
     {/if}
     <ListItem className="solo bg-gray-100 dark:bg-gray-900" title={Lang.t('general.score')}>
-      <div slot="right" class="text-lg text-inverse">{getScore()}</div>
+      <div slot="right" class="text-lg text-inverse inline-flex items-center gap-1">
+        {getScore().score}
+        <ScoreIcon score={getScore().score > 0 ? 1 : getScore().score < 0 ? -1 : 0} size={20} />
+      </div>
     </ListItem>
 
     <!-- {#if state.related.length}
@@ -67,7 +71,7 @@
             {#if item.type == 'person'}
               <Dymoji person={$PeopleStore.people[item.value]} className="mr-2" size={20} radius={0.3} />
             {/if}
-            {#if item.type == 'tracker'}{TrackerStore.byTag(item.value).emoji}{/if}
+            {#if item.type == 'tracker'}<Avatar emoji={TrackerStore.byTag(item.value).emoji} color={TrackerStore.byTag(item.value).color} size={18} />{/if}
             {item.search}
             <span class="count">{item.count}</span>
           </button>

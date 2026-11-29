@@ -158,7 +158,7 @@
     if (widget.type == 'plugin') {
       const plugin = $PluginStore.find(p => p.id == widget.data.pluginId)
       if (plugin) {
-        label = `${plugin.emoji} ${plugin.name}`
+        label = `${plugin.name}`
       } else {
         label = "Unknown Plugin"
       }
@@ -211,7 +211,7 @@
           </div>
         {/if}
         {:else if widget.type == 'pointer'}
-        <p style="font-size: 90%"><b>🏷 {titleCase(widget.pointer.id)}</b></p><TrackablePill hideValue size={20} transparent {trackable} on:click={widgetActions}/>
+        <p style="font-size: 90%"><b>{titleCase(widget.pointer.id)}</b></p><TrackablePill hideValue size={20} transparent {trackable} on:click={widgetActions}/>
       {:else if widget.type == 'plugin'}
         {label}
       {:else if widget.type == 'insight'}

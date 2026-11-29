@@ -1,6 +1,7 @@
 <svelte:options runes={true} />
 
 <script lang="ts">
+  import ScoreIcon from '../../components/icon/score-icon.svelte'
   import { getDateFormats } from '../../domains/preferences/Preferences'
   import { getEmojiFromScore, selectPositivity, selectPositivityPopmenu } from '../../utils/positivity/positivity'
   import { getTrackerInputAsString } from '../../domains/tracker/input/TrackerInputStore'
@@ -137,8 +138,8 @@
 {#if displayLog}
   <div id="log-{displayLog._id}" class:pinned={displayLog.pinned} class="note-bubble space-y-2 bubble {className}">
     <div class="flex items-center justify-between text-xs  space-x-3 -mt-2">
-      <button on:click={() => changePositivity(log)} class="text-base text-gray-600 dark:text-gray-400"
-        >{getEmojiFromScore(log.score !== undefined && log.score !== null && log.score !== 0 ? log.score : displayScore).emoji}</button
+      <button on:click={() => changePositivity(log)} class="flex items-center" aria-label="Note score"
+        ><ScoreIcon score={log.score !== undefined && log.score !== null && log.score !== 0 ? log.score : displayScore} size={18} /></button
       >
       <div class="text-gray-500 stiff line-clamp-1">
         {#if fullDate}

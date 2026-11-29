@@ -1,6 +1,7 @@
 <svelte:options runes={true} />
 
 <script lang="ts">
+  import AppIcon from '../icon/app-icon.svelte'
   import { onMount } from 'svelte'
   import { navigate } from '../../vendor/svelte-navigator'
 
@@ -321,7 +322,7 @@
               >
                 {file}
                 <div slot="left">
-                  <span class="text-md">🗂</span>
+                  <AppIcon name="folder-open" size={20} className="text-gray-500" />
                 </div>
               </NItem>
             {:else}
@@ -334,7 +335,7 @@
               >
                 {file}
                 <div slot="left">
-                  <span class="text-md">📝</span>
+                  <AppIcon name="file-text" size={20} className="text-gray-500" />
                 </div>
               </NItem>
             {/if}
@@ -358,7 +359,7 @@
               browserShowMassEditor = true
             }}
           >
-            <span slot="left">🕵️‍♂️</span>
+            <span slot="left"></span>
           </NItem> -->
         {/if}
       </div>

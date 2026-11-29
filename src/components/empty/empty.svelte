@@ -21,7 +21,7 @@
 <div class="empty-box {className} {loaded ? 'finish' : 'start'}" class:small={small} {style}>
   <slot name="emoji" />
   {#if emoji}
-    <Avatar {emoji} size={80} className="mb-4" />
+    <span class="empty-icon mb-4 flex text-gray-400 dark:text-gray-500"><Avatar {emoji} size={64} /></span>
   {/if}
   {#if icon}
     <IonIcon {icon} size={80} className="mb-4 text-primary-400" />

@@ -1,6 +1,7 @@
 <svelte:options runes={true} />
 
 <script lang="ts">
+  import Avatar from '../../components/avatar/avatar.svelte'
   import type { IFocusResults } from '../../domains/focus/focus-utils'
   import math from '../../utils/math/math'
 
@@ -27,7 +28,7 @@
         class="bar w-full rounded-2xl text-center"
         style="height: {score.score}%; background-color:{score.focus.color}"
       >
-        <div class="-mt-6 text-4xl">{score.focus.emoji}</div>
+        <div class="-mt-6 flex justify-center"><Avatar emoji={score.focus.emoji} color={score.focus.color} size={36} /></div>
       </div>
       <div class="label my-2 leading-tight text-center text-sm">{score.focus.label}</div>
     </div>

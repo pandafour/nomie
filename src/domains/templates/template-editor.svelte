@@ -752,7 +752,7 @@
 
     const buttons = filteredPlugins.map((plugin: PluginType) => {
       return {
-        title: `${plugin.emoji || '🔌'} ${plugin.name}`,
+        title: `${plugin.name}`,
         id: plugin.id,
         click() {
           let index = template.plugins.findIndex((p) => p.id === plugin.id)
@@ -1134,7 +1134,7 @@
         <ListItem>
           <div class="relative pr-12 w-full">
             <div class="ntitle text-sm">
-              <span>{plugin.emoji || '🔌'} {plugin.name}</span>
+              <span>{plugin.name}</span>
               <span class="text-gray-500 text-xs">{plugin.version}</span>
             </div>
             <button

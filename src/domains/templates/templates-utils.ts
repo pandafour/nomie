@@ -83,19 +83,19 @@ export interface TemplateRef extends PopMenuButton {
 
 export const templateRefs: Array<TemplateRef> = [
   {
-    title: '🤔 ADHD',
+    title: 'ADHD',
     url: '/templates/adhd-template.json',
   },
   {
-    title: '😵‍💫 Mood',
+    title: 'Mood',
     url: '/templates/mood-template.json',
   },
   {
-    title: '🔴 Period',
+    title: 'Period',
     url: '/templates/period-template.json',
   },
   {
-    title: '💝 Self Care',
+    title: 'Self Care',
     url: '/templates/care-template.json',
   },
 ]

@@ -1,6 +1,7 @@
 <svelte:options runes={true} />
 
 <script lang="ts">
+  import Avatar from '../../components/avatar/avatar.svelte'
   import ListItem from '../../components/list-item/list-item.svelte'
   import type { PluginClass } from './plugin-helpers'
   import { openPluginModal, PluginStore } from './PluginStore'
@@ -16,6 +17,6 @@
 
 {#each list as plugin}
   <ListItem detail bottomLine={16} on:click={() => openPluginModal(plugin)} title={plugin.name}>
-    <span slot="left">{plugin.emoji}</span>
+    <Avatar slot="left" emoji={plugin.emoji || 'icon:plug'} size={24} />
   </ListItem>
 {/each}

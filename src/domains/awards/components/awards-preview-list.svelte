@@ -1,6 +1,7 @@
 <svelte:options runes={true} />
 
 <script lang="ts">
+  import IconTile from '../../../components/icon/icon-tile.svelte'
   import ListItem from '../../../components/list-item/list-item.svelte'
 
   import List from '../../../components/list/list.svelte'
@@ -14,7 +15,7 @@
 
 
   <ListItem title="Awards" detail to="/awards">
-    <div slot="left">🥇</div>
+    <IconTile slot="left" name="medal" color="#FFCC00" />
     <div slot="right" class="flex items-center space-x-1">
       {#if awardsToShow.length}
         {#each awardsToShow as award, index}

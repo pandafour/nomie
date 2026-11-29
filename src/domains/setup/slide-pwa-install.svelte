@@ -10,7 +10,7 @@
 
 <Container className="filler  flex items-center justify-center  flex-col px-2 slide-location -mt-14">
   <p class="px-10 mb-10 text-center text-xl leading-tight text-gray-800 dark:text-gray-200 font-bold">
-    🔥 WAIT! For the best experience, install me on your iOS homescreen! 📲
+    For the best experience, add Nomie to your Home Screen.
   </p>
 
   <div class="px-2">

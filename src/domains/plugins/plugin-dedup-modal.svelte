@@ -1,6 +1,7 @@
 <svelte:options runes={true} />
 
 <script lang="ts">
+  import IconTile from '../../components/icon/icon-tile.svelte'
   import BackdropModal from '../../components/backdrop/backdrop-modal.svelte'
   import ToolbarGrid from '../../components/toolbar/toolbar-grid.svelte'
   import Button from '../../components/button/button.svelte'
@@ -158,11 +159,11 @@
           <List transparent>
             {#each scanResult.pluginIssues as issue (issue.pluginId + issue.issueType)}
               <ListItem bottomLine={16}>
-                <div slot="left" class="text-lg">
+                <div slot="left" class="flex">
                   {#if issue.issueType === 'duplicates-in-file'}
-                    ⚠️
+                    <IconTile name="warning" color="#FF9500" />
                   {:else if issue.issueType === 'rogue-folder'}
-                    🗑️
+                    <IconTile name="trash" color="#FF3B30" />
                   {/if}
                 </div>
                 <div class="flex-grow">

@@ -1,6 +1,8 @@
 <svelte:options runes={true} />
 
 <script lang="ts">
+  import ScoreIcon from '../../components/icon/score-icon.svelte'
+  import AppIcon from '../../components/icon/app-icon.svelte'
   import BulbSolid from './../../n-icons/BulbSolid.svelte'
 
   import IonIcon from '../../components/icon/ion-icon.svelte'
@@ -431,7 +433,7 @@
                     })}
                     y="bottom"
                   >
-                    <span class="w-8 dark:text-gray-300">{getEmojiFromScore($ActiveLogStore.score, true)}</span>
+                    <span class="w-8 flex items-center justify-center"><ScoreIcon score={$ActiveLogStore.score} size={22} /></span>
                   </MenuInline>
                 </div>
 
@@ -443,7 +445,7 @@
                   aria-label="Location and Date settings"
                   on:click={toggleCustomLocation}
                 >
-                  🗺 {#if $ActiveLogStore.lat}<span class="dot far-right positive -right-2" />{/if}
+                  <AppIcon name="map-pin" size={24} />{#if $ActiveLogStore.lat}<span class="dot far-right positive -right-2" />{/if}
                 </button>
 
                 <button

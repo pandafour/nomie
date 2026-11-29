@@ -1,6 +1,7 @@
 <svelte:options runes={true} />
 
 <script lang="ts">
+  import Avatar from '../../components/avatar/avatar.svelte'
   import dayjs from 'dayjs'
 
   import LedgerTools from '../ledger/ledger-tools'
@@ -288,7 +289,7 @@
   <!-- Hero: tracker picker and where things stand right now -->
   <section class="ins-hero">
     <div class="flex items-center gap-2">
-      <span class="text-3xl leading-none">{trackable?.emoji || '📈'}</span>
+      {#if trackable}<Avatar emoji={trackable.emoji || 'icon:chart-line-up'} src={trackable.avatar} color="#ffffff" label={trackable.label} size={32} />{/if}
       <div class="relative flex-grow min-w-0">
         <select class="ins-hero-select" bind:value={tag} aria-label="Tracker">
           {#each countable as t}

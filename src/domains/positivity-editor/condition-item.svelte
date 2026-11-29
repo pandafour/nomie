@@ -144,7 +144,7 @@
       {#each appConfig.positivity as positivity}
         {`${positivity.score} === ${workingCondition.sc}`}
         <option selected={`${positivity.score}` == `${workingCondition.sc}`} value={`${positivity.score}`}
-          >{positivity.emoji}</option
+          >{positivity.label}</option
         >
       {/each}
     </select>

@@ -17,16 +17,17 @@ export default {
   apiDocumentation: "https://spectacular-collard-13a.notion.site/Nomie-API-4c29294776524e84bdafed6251abb20c",
 
   positivity: [
-    { emoji: '🔴', label: 'Awful', score: -2 },
-    { emoji: '🟠', label: 'Not Good', score: -1 },
-    { emoji: 'Ⓞ', label: 'Neutral', score: 0 },
-    { emoji: '🟢', label: 'Good', score: 1 },
-    { emoji: '💚', label: 'Great', score: 2 },
+    { emoji: 'icon:smiley-sad', color: '#FF3B30', label: 'Awful', score: -2 },
+    { emoji: 'icon:smiley-meh', color: '#FF9500', label: 'Not Good', score: -1 },
+    { emoji: 'icon:smiley-blank', color: '#8E8E93', label: 'Neutral', score: 0 },
+    { emoji: 'icon:smiley', color: '#34C759', label: 'Good', score: 1 },
+    { emoji: 'icon:heart', color: '#34C759', label: 'Great', score: 2 },
   ] as Array<PositivityType>,
 }
 
 export type PositivityType = {
   emoji: string
+  color?: string
   label: string
   score: number
 }

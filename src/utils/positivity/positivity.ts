@@ -25,6 +25,7 @@ export const getPositivityMenu = (onSelect:Function):Array<PopMenuButton>=>{
           return {
             title: pos.label,
             emoji: pos.emoji,
+            emojiColor: pos.color,
             click() {
               onSelect(pos)
             },

@@ -1,6 +1,7 @@
 <svelte:options runes={true} />
 
 <script lang="ts">
+  import ScoreIcon from '../icon/score-icon.svelte'
   import { createEventDispatcher } from 'svelte'
 
   import appConfig from '../../config/appConfig'
@@ -49,7 +50,7 @@
       color="transparent"
       className={score == posEmoji.score ? 'active' : 'inactive'}
     >
-      {posEmoji.emoji}
+      <ScoreIcon score={posEmoji.score} size={26} />
     </Button>
   {/each}
 </div>

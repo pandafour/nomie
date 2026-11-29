@@ -1,6 +1,7 @@
 <svelte:options runes={true} />
 
 <script lang="ts">
+  import Avatar from '../../components/avatar/avatar.svelte'
   import dayjs from 'dayjs'
   import type { Dayjs } from 'dayjs'
 
@@ -25,7 +26,7 @@
   const { date = new Date() } = $props<{ date?: Date | Dayjs }>()
 
   type YearColumn = { key: string; year: string; values: Map<string, string> }
-  type TrackerRow = { tag: string; label: string; emoji?: string; cells: Array<string> }
+  type TrackerRow = { tag: string; label: string; emoji?: string; color?: string; cells: Array<string> }
 
   let columns: Array<YearColumn> = $state([])
   let rows: Array<TrackerRow> = $state([])
@@ -88,6 +89,7 @@
         tag,
         label: trackable?.label || `#${tag}`,
         emoji: trackable?.emoji,
+        color: trackable?.color,
         cells: cols.map((col) => col.values.get(tag) ?? '-'),
       }
     })
@@ -126,7 +128,7 @@
             {#each rows as row (row.tag)}
               <tr class="border-t border-black border-opacity-10">
                 <td class="py-2 pr-2 text-left whitespace-nowrap">
-                  {#if row.emoji}<span class="mr-1.5">{row.emoji}</span>{/if}{row.label}
+                  <span class="inline-flex items-center gap-1.5">{#if row.emoji}<Avatar emoji={row.emoji} color={row.color} size={18} />{/if}{row.label}</span>
                 </td>
                 {#each row.cells as cell}
                   <td class="py-2 pl-2 text-right font-medium whitespace-nowrap">{cell}</td>

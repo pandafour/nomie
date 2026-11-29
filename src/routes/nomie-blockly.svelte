@@ -83,7 +83,7 @@
 
     if (blocklyPlugins.length > 0) {
       showToast({
-        message: `⚠️ You have ${blocklyPlugins.length} other Blockly plugin${blocklyPlugins.length > 1 ? 's' : ''} installed. Consider disabling it to avoid conflicts.`,
+        message: `You have ${blocklyPlugins.length} other Blockly plugin${blocklyPlugins.length > 1 ? 's' : ''} installed. Consider disabling it to avoid conflicts.`,
         type: 'warning',
         timeout: 8000,
       })

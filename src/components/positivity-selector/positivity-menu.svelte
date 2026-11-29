@@ -1,6 +1,7 @@
 <svelte:options runes={true} />
 
 <script lang="ts">
+  import ScoreIcon from '../icon/score-icon.svelte'
   import { getEmojiFromScore } from '../../utils/positivity/positivity'
 
   import Button from '../button/button.svelte'
@@ -66,7 +67,7 @@
   on:mouseover={toggle}
   on:click={toggle}
 >
-  {#if selected && selected.emoji}{selected.emoji}{/if}
+  {#if selected}<ScoreIcon score={selected.score} size={22} />{/if}
 </Button>
 
 <style global>
