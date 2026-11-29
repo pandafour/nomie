@@ -10,6 +10,9 @@
 
   const { trackable = $bindable(undefined), widget = $bindable(), usage = $bindable() } = $props()
 
+  // 5281 -> 5,281; anything with units or decimals is left as the tracker formats it
+  const pretty = (v: any) => (/^\d{4,}$/.test(`${v}`) ? Number(v).toLocaleString() : v)
+
   
 
 
@@ -25,7 +28,7 @@
       />
     {:else}
     
-      <div class="mb-2 text-3xl leading-tight">{usage?.totalDisplay || 0}</div>
+      <div class="mb-2 value-big leading-tight" style={usage?.trackable?.color ? `--wc:${usage.trackable.color}` : ''}>{pretty(usage?.totalDisplay || 0)}</div>
     {/if}
   </div>
   {#if widget.includeAvg && usage}
@@ -47,5 +50,15 @@
     @apply text-2xl lg:text-4xl;
     @apply text-center;
     @apply font-bold;
+  }
+  .value .value-big {
+    font-size: 2.6rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--wc, inherit);
+  }
+  .value.value-sm .value-big {
+    font-size: 2rem;
   }
 </style>

@@ -393,10 +393,10 @@
   .dashboard-widget {
     display: flex;
     flex-direction: column;
-    @apply bg-white dark:bg-black;
+    @apply bg-white dark:bg-gray-900;
     @apply text-gray-900 dark:text-gray-100;
     @apply shadow-md;
-    @apply rounded-lg;
+    @apply rounded-2xl;
     @apply flex-grow flex-shrink;
     @apply overflow-hidden;
   }

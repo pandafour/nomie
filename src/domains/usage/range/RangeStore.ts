@@ -22,9 +22,13 @@ import { getCachedYear, setCachedYear } from './range-cache'
 type RangeStoreState = {
   year: TrackableUsageMap
   all: TrackableUsageMap
+  // Daily totals for the last RECENT_DAYS days (oldest first), for the button sparkline
+  recent: { [tag: string]: Array<number> }
 }
 
-export const RangeStore = writable<RangeStoreState>({ year: {}, all: {} })
+export const RECENT_DAYS = 30
+
+export const RangeStore = writable<RangeStoreState>({ year: {}, all: {}, recent: {} })
 
 type LoadRangesProps = {
   date?: Dayjs | Date | number
@@ -41,7 +45,6 @@ export const loadRanges = async (props: LoadRangesProps) => {
   const ranges = new Set(Object.values(known).map((t: Trackable) => rangeOf(t)))
   const needYear = ranges.has('year')
   const needAll = ranges.has('all')
-  if (!needYear && !needAll) return
 
   const date = dayjs(props.date || new Date())
   // Read books straight from storage with our own LedgerTools, not LedgerStore.query:
@@ -51,6 +54,25 @@ export const loadRanges = async (props: LoadRangesProps) => {
   const query = async (start: Dayjs, end: Dayjs): Promise<TrackableUsageMap> => {
     const result: any = await tools.query({ start, end, caller: 'range-store' })
     return logsToTrackableUsage(result.logs, { trackables: known, caller: '$RangeStore.loadRanges' })
+  }
+
+  // Last few weeks, day by day, for the sparkline on every button
+  const recentStart = date.subtract(RECENT_DAYS - 1, 'day').startOf('day')
+  const recentUsage = await query(recentStart, date.endOf('day'))
+  const recent: RangeStoreState['recent'] = {}
+  Object.keys(recentUsage).forEach((tag) => {
+    const usage = recentUsage[tag]
+    const perDay: Array<Array<number>> = Array.from({ length: RECENT_DAYS }, () => [])
+    usage.dates.forEach((d, i) => {
+      const index = d.startOf('day').diff(recentStart, 'day')
+      if (index >= 0 && index < RECENT_DAYS) perDay[index].push(usage.values[i])
+    })
+    recent[tag] = perDay.map((values) => (values.length ? usage.trackable.tallyValues(values) : 0))
+  })
+
+  if (!needYear && !needAll) {
+    RangeStore.set({ year: {}, all: {}, recent })
+    return
   }
 
   // This year so far (also the newest piece of all-time)
@@ -77,7 +99,7 @@ export const loadRanges = async (props: LoadRangesProps) => {
     all = mergeUsage(pieces)
   }
 
-  RangeStore.set({ year: needYear ? year : {}, all })
+  RangeStore.set({ year: needYear ? year : {}, all, recent })
 }
 
 /**

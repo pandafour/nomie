@@ -754,7 +754,8 @@ else {contextannotation.annotations ={}}
         scales: scales,
       },
       data: {
-        labels: usages[0].dates.map((d) => d.format(dateFormats.tinyNumber)),
+        // Month bars (multi-year ranges) read better as "Jan 21" than "1/1"
+        labels: usages[0].dates.map((d) => d.format(usages[0].groupedBy === 'month' ? "MMM 'YY" : dateFormats.tinyNumber)),
         datasets: datasets,
       },
     }

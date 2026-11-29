@@ -62,15 +62,35 @@
   const buttonValue = (trackable: Trackable) => {
     const range = rangeOf(trackable)
     const usage = range === 'day' ? $TodayStore.usage : $RangeStore[range]
-    return usage[trackable.tag] ? usage[trackable.tag].displayValue : undefined
+    const value = usage[trackable.tag] ? usage[trackable.tag].displayValue : undefined
+    // Big totals read better with separators: 5281 -> 5,281
+    return range !== 'day' && /^\d{4,}$/.test(`${value}`) ? Number(value).toLocaleString() : value
+  }
+
+  // Small label next to the number, so a year or all-time total isn't mistaken for today
+  const buttonValueLabel = (trackable: Trackable) => {
+    const range = rangeOf(trackable)
+    if (range === 'year') return `in ${$TodayStore.date.year()}`
+    if (range === 'all') return 'all time'
+    return undefined
   }
 
   const buttonSubtitle = (trackable: Trackable) => {
     const range = rangeOf(trackable)
     const ago = $UsageLast[trackable.tag] ? time.fromNow($UsageLast[trackable.tag]?.d) : undefined
     if (range === 'day') return ago
-    const label = range === 'year' ? `${$TodayStore.date.year()}` : 'All time'
-    return ago ? `${label} · ${ago}` : label
+    const today = $TodayStore.usage[trackable.tag]?.displayValue
+    const isToday = $TodayStore.date.isSame(new Date(), 'day')
+    const todayText = today ? `${today} ${isToday ? 'today' : $TodayStore.date.format('MMM D')}` : undefined
+    return [todayText, ago].filter(Boolean).join(' · ') || undefined
+  }
+
+  // What floats up from the button when a one-tap tracker logs
+  const buttonTapLabel = (trackable: Trackable) => {
+    const tracker = trackable.tracker
+    if (trackable.type !== 'tracker' || !tracker?.one_tap) return undefined
+    if (tracker.type === 'tick') return '+1'
+    return tracker.default ? `+${trackable.formatValue(tracker.default)}` : undefined
   }
 </script>
 
@@ -90,6 +110,9 @@
         emoji={trackable.emoji}
         avatar={trackable.avatar}
         value={buttonValue(trackable)}
+        valueLabel={buttonValueLabel(trackable)}
+        spark={$RangeStore.recent[trackable.tag]}
+        tapLabel={buttonTapLabel(trackable)}
         oneTap={trackable.tracker?.one_tap}
         color={trackable.color}
         on:longpress={() => {
@@ -117,7 +140,7 @@
     <button
       class="addButton filler border border-gray-500 rounded-2xl flex items-center justify-center opacity-25 hover:opacity-100 {$Prefs.compactTrackers
         ? 'h-14'
-        : 'h-28 lg:h-32'}"
+        : 'h-32'}"
       on:click={() => {
         dispatch('add')
       }}

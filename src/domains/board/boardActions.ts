@@ -7,6 +7,7 @@ import {
   CreateOutline,
 
   PeopleOutline,
+  PulseOutline,
   SettingsOutline,
   TabsOutline,
   TrashOutline,
@@ -62,6 +63,7 @@ import { openTrackableEditor } from '../trackable/trackable-editor/TrackableEdit
 import { openTrendingModal } from '../trending/TrendingModalStore'
 import { selectTrackables } from '../trackable/trackable-selector/TrackableSelectorStore'
 import { wait } from '../../utils/tick/tick'
+import { navigate } from '../../vendor/svelte-navigator'
 
 import { getTrackableLastUsageHeavy } from '../usage/UsageStore'
 import dayjs from 'dayjs'
@@ -315,6 +317,19 @@ export const showTrackablePopmenu = async (
     }
   }
   let buttons = [
+    // Insights page (all years, trends, filters) for things you count
+    ...(trackable.type === 'tracker' && ['tick', 'value'].includes(trackable.tracker?.type)
+      ? [
+          {
+            title: 'Insights',
+            icon: PulseOutline,
+            click() {
+              navigate(`/insights?tag=${encodeURIComponent(trackable.tag.replace(/^#/, ''))}`)
+              click()
+            },
+          },
+        ]
+      : []),
     {
       title: `${Lang.t('tracker.stats', 'Stats')} `,
       icon: BarChart,
