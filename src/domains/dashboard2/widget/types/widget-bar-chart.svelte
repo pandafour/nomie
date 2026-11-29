@@ -23,7 +23,7 @@
   $effect(() => {
     // Explicitly reference usage to ensure dependency tracking
     if (usage && widget) {
-      if (['last-365', 'this-year'].indexOf(widget.timeframe.details.id) > -1) {
+      if (['last-365', 'this-year', 'last-year'].indexOf(widget.timeframe.details.id) > -1) {
         reverseUsage = usage
           .reverse()
           .groupBy('week', 'YYYY-MM-D')

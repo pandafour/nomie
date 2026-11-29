@@ -51,6 +51,7 @@ export type TimeFramesType =
   | 'this-month'
   | 'this-year'
   | 'last-month'
+  | 'last-year'
   | string
 
 /**
@@ -188,6 +189,19 @@ export const timeFrames: Array<WidgetTimeFrameConfig> = [
     end: {
       subtract: [1, 'month'],
       endOf: 'month',
+    },
+  },
+  {
+    id: 'last-year',
+    dayCount: 365,
+    label: 'Last Year',
+    start: {
+      subtract: [1, 'year'],
+      startOf: 'year',
+    },
+    end: {
+      subtract: [1, 'year'],
+      endOf: 'year',
     },
   },
 ]
