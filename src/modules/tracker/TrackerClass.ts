@@ -25,6 +25,8 @@ export const isTrackableType = (payload: any): Boolean => {
   return true
 }
 
+export type ITrackerCountRange = 'day' | 'year' | 'all'
+
 export type ITracker = {
   id?: string // Id of Tracker
   tag?: string // Tag of Tracker
@@ -46,6 +48,7 @@ export type ITracker = {
   goal?: any // NOT USED
   one_tap?: boolean // One tapper?
   combo_touch_only?: boolean // Combo: range and value items are only logged once touched
+  count_range?: ITrackerCountRange // What the board button counts: today (default), this year, or all time
   include?: string // Content to always include when tracking this tracker
   note?: string // Content to include when a note tracker
   hidden?: boolean // Hidden from All Board
@@ -78,6 +81,7 @@ export default class TrackerClass {
   public goal?: any // NOT USED
   public one_tap?: boolean // One tapper?
   public combo_touch_only?: boolean // Combo: range and value items are only logged once touched
+  public count_range?: ITrackerCountRange // What the board button counts: today (default), this year, or all time
   public include?: string // Content to always include when tracking this tracker
   public note?: string // Content to include when a note tracker
   public hidden?: boolean // Hidden from All Board
@@ -139,6 +143,8 @@ export default class TrackerClass {
     this.one_tap = starter.one_tap === true ? true : false
     // combo: off by default, so range and value items log their default when not touched
     this.combo_touch_only = starter.combo_touch_only === true ? true : false
+    // board button count: only 'year' and 'all' are stored, anything else means today
+    this.count_range = starter.count_range === 'year' || starter.count_range === 'all' ? starter.count_range : undefined
     // include
     this.include = starter.include || ''
     // Primary NOte

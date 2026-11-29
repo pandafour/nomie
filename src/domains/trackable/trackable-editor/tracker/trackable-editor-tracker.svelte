@@ -36,6 +36,7 @@
   import Text from '../../../../components/text/text.svelte'
 
   import Button from '../../../../components/button/button.svelte'
+  import ButtonGroup from '../../../../components/button-group/button-group.svelte'
   import trackerTypes from '../../../../modules/tracker-types/tracker-types'
 
   import List from '../../../../components/list/list.svelte'
@@ -470,6 +471,35 @@
             <NToggle bind:value={tracker.one_tap} />
           </div>
         </ListItem>
+      </List>
+    {/if}
+
+    {#if tracker.type == 'tick' || tracker.type == 'value'}
+      <List solo className="p-1">
+        <ListItem
+          title={Lang.t('tracker.count-range', 'Button Shows')}
+          className="tracker-count-range leading1"
+          description={Lang.t('tracker.count-range-description', 'What the number on the board button counts.')}
+        />
+        <div class="px-3 pb-3">
+          {#key updateTrigger}
+            <ButtonGroup
+              id="tracker-count-range"
+              buttons={[
+                ['day', Lang.t('general.today', 'Today')],
+                ['year', Lang.t('general.this-year', 'This Year')],
+                ['all', Lang.t('general.all-time', 'All Time')],
+              ].map(([range, label]) => ({
+                label,
+                active: (tracker.count_range || 'day') === range,
+                click() {
+                  tracker.count_range = range === 'day' ? undefined : range
+                  updateTrigger++
+                },
+              }))}
+            />
+          {/key}
+        </div>
       </List>
     {/if}
 

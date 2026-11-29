@@ -14,6 +14,7 @@
   import type { Trackable } from '../trackable/Trackable.class'
   import { Prefs } from '../preferences/Preferences'
   import { loadToday, TodayStore } from '../usage/today/TodayStore'
+  import { loadRanges, rangeOf, RangeStore } from '../usage/range/RangeStore'
   import { TrackableStore } from '../trackable/TrackableStore'
 
   import { UsageLast } from '../usage/UsageStore'
@@ -39,10 +40,38 @@
       lastLedgerHash = $LedgerStore.hash
       Promise.resolve().then(() => {
         loadToday({ knownTrackables: $TrackableStore.trackables, date: $TodayStore.date })
+        loadRanges({ knownTrackables: $TrackableStore.trackables, date: $TodayStore.date })
         isLoading = false
       })
     }
   })
+
+  // Reload range totals when a tracker's count setting changes (no new log needed)
+  let lastRangeKey = ''
+  $effect(() => {
+    const key = Object.values($TrackableStore.trackables || {})
+      .map((t: Trackable) => `${t.tag}:${rangeOf(t)}`)
+      .join(',')
+    if (key !== lastRangeKey) {
+      lastRangeKey = key
+      loadRanges({ knownTrackables: $TrackableStore.trackables, date: $TodayStore.date })
+    }
+  })
+
+  // Trackers set to count this year or all time show that total instead of today's
+  const buttonValue = (trackable: Trackable) => {
+    const range = rangeOf(trackable)
+    const usage = range === 'day' ? $TodayStore.usage : $RangeStore[range]
+    return usage[trackable.tag] ? usage[trackable.tag].displayValue : undefined
+  }
+
+  const buttonSubtitle = (trackable: Trackable) => {
+    const range = rangeOf(trackable)
+    const ago = $UsageLast[trackable.tag] ? time.fromNow($UsageLast[trackable.tag]?.d) : undefined
+    if (range === 'day') return ago
+    const label = range === 'year' ? `${$TodayStore.date.year()}` : 'All time'
+    return ago ? `${label} · ${ago}` : label
+  }
 </script>
 
 <!-- Short Cut Button Style -->
@@ -57,10 +86,10 @@
         id="{trackable.type}-{`${trackable.tag}`.replace(/(\#|\@|\+)/gi, '')}"
         title={trackable.label}
         hoursUsed={$TodayStore.usage[trackable.tag] ? $TodayStore.usage[trackable.tag].hours : []}
-        subtitle={$UsageLast[trackable.tag] ? time.fromNow($UsageLast[trackable.tag]?.d) : undefined}
+        subtitle={buttonSubtitle(trackable)}
         emoji={trackable.emoji}
         avatar={trackable.avatar}
-        value={$TodayStore.usage[trackable.tag] ? $TodayStore.usage[trackable.tag].displayValue : undefined}
+        value={buttonValue(trackable)}
         oneTap={trackable.tracker?.one_tap}
         color={trackable.color}
         on:longpress={() => {
