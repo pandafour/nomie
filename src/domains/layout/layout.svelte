@@ -9,6 +9,7 @@
   import nid from '../../modules/nid/nid'
   import { getElementPosition } from '../../modules/html-elements/position'
   import CaptureLog from '../capture-log/capture-log.svelte'
+  import { SoloMode } from '../solo/SoloStore'
   import { Device } from '../../store/device-store'
   import DesktopSidebar from './desktop-sidebar.svelte'
   import { hideMenuBlocker, MenuBlockerStore } from '../../components/menu/useDropmenu'
@@ -106,7 +107,7 @@ import appConfig from '../../config/appConfig';
     <slot name="footer" />
 
     {#if showTabs}
-      {#if showCapture}
+      {#if showCapture && !$SoloMode.on}
         <CaptureLog slot="footer" />
       {/if}
       {#if $Device.width < 900}

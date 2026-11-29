@@ -124,7 +124,7 @@
         {/if}
         <button type="button" class="press" on:click={press} aria-label="Log a {noun}">
           {#if trackable}
-            <Avatar emoji={trackable.emoji} src={trackable.avatar} label={trackable.label} color="#ffffff" size={72} />
+            <Avatar emoji={trackable.emoji} src={trackable.avatar} label={trackable.label} color="#ffffff" size={92} />
           {/if}
           <span class="press-word">{trackable?.label || 'Sneeze'}</span>
         </button>

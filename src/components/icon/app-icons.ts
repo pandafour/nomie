@@ -13,30 +13,20 @@ export type IconWeight = 'duotone' | 'fill'
 
 const ICON_PREFIX = 'icon:'
 
-// Hand-drawn in Phosphor's style (256 grid, 16px strokes, 20% duotone layer)
-const sneezeStroke =
-  '<g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">' +
-  '<circle cx="112" cy="128" r="88"/>' +
-  '<polyline points="68 102 92 116 68 130"/>' +
-  '<polyline points="156 102 132 116 156 130"/>' +
-  '<ellipse cx="112" cy="170" rx="16" ry="12"/>' +
-  '<line x1="214" y1="138" x2="242" y2="126"/>' +
-  '<line x1="218" y1="166" x2="246" y2="166"/>' +
-  '<line x1="214" y1="194" x2="242" y2="206"/>' +
-  '</g>'
+// Hand-drawn for the sneeze tracker: a spray of droplets fanning out from one point,
+// the same dots that ring the Today button during a fit. Not a face on purpose.
+const sprayDots =
+  '<circle cx="46" cy="128" r="26"/><circle cx="104" cy="88.9" r="17"/><circle cx="116" cy="128" r="17"/>' +
+  '<circle cx="104" cy="167.1" r="17"/><circle cx="144.1" cy="45.7" r="14"/><circle cx="170.7" cy="99.2" r="14"/>' +
+  '<circle cx="170.7" cy="156.8" r="14"/><circle cx="144.1" cy="210.3" r="14"/><circle cx="205.3" cy="36" r="11"/>' +
+  '<circle cx="227.2" cy="96" r="11"/><circle cx="227.2" cy="160" r="11"/><circle cx="205.3" cy="220" r="11"/>'
 
 const CUSTOM: Record<IconWeight, Record<string, string>> = {
   duotone: {
-    sneeze: '<circle cx="112" cy="128" r="88" opacity="0.2"/>' + sneezeStroke,
+    sneeze: '<path d="M46,128 L177.8,17.4 A172,172 0 0 1 177.8,238.6 Z" opacity="0.2"/>' + sprayDots,
   },
   fill: {
-    sneeze:
-      '<circle cx="112" cy="128" r="96"/>' +
-      '<g fill="none" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">' +
-      '<g stroke="var(--icon-cutout, #fff)"><polyline points="68 102 92 116 68 130"/><polyline points="156 102 132 116 156 130"/>' +
-      '<ellipse cx="112" cy="170" rx="16" ry="12"/></g>' +
-      '<g stroke="currentColor"><line x1="222" y1="134" x2="246" y2="124"/><line x1="226" y1="166" x2="250" y2="166"/><line x1="222" y1="198" x2="246" y2="208"/></g>' +
-      '</g>',
+    sneeze: sprayDots,
   },
 }
 

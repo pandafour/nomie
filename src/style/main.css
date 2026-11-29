@@ -416,3 +416,9 @@ hr.divider.indent {
   @apply h-40 w-full;
   @apply flex items-center justify-center;
 }
+
+/* Elements focused by script (not by the user) never show a focus ring */
+[tabindex="-1"]:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}

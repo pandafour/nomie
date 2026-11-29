@@ -42,23 +42,39 @@
 </div>
 
 <style global>
+  /* The page scrolls (not an inner box): steadier on iOS, and tapping the status bar scrolls to the top */
   .solo-shell {
-    position: fixed;
-    inset: 0;
+    --solo-tabs-h: calc(4.1rem + env(safe-area-inset-bottom));
+    min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
-    z-index: 10;
   }
   .solo-main {
-    flex: 1 1 auto;
-    min-height: 0;
+    flex: 1 0 auto;
     display: flex;
     flex-direction: column;
     padding-top: env(safe-area-inset-top);
+    padding-bottom: var(--solo-tabs-h);
   }
-  .solo-main.scrolls {
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
+  /* Today fits one screen and never scrolls */
+  .solo-main:not(.scrolls) {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+  .solo-shell .solo-tabs {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+  }
+  body:has(.solo-shell) {
+    background: #eef3f6;
+  }
+  html.dark body:has(.solo-shell) {
+    background: #0c1a28;
   }
   .solo-main > * {
     width: 100%;

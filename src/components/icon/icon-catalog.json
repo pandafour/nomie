@@ -3,6 +3,7 @@
   "pickerGroups": {
     "Health": [
       "sneeze",
+      "wind",
       "virus",
       "thermometer",
       "pill",

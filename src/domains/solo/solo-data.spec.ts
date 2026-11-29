@@ -49,6 +49,8 @@ describe('solo data', () => {
       [2019, 4],
     ])
     expect(grid.peakMonth).toBe(4)
+    expect(grid.monthAverages[4]).toBe(2.5) // 2 in May 2017, 3 in May 2019; 2018 has no data
+    expect(grid.typicalMonth).toBe(6 / 24)
     expect(grid.runnerUpMonth).toBe(5)
     expect(grid.max).toBe(3)
   })

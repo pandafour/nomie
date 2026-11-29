@@ -73,7 +73,9 @@ export type SeasonGrid = {
   years: Array<{ year: number; months: Array<number>; total: number }>
   max: number
   monthTotals: Array<number> // all years added up, Jan..Dec
-  peakMonth: number // 0..11
+  monthAverages: Array<number> // a typical January, February... (years with data, months that have happened)
+  typicalMonth: number // average over every month with data
+  peakMonth: number // 0..11, by average
   runnerUpMonth: number
 }
 
@@ -95,8 +97,17 @@ export const seasonGrid = (events: Array<InsightEvent>, now: Date): SeasonGrid =
     })
     return { year, months, total: months.reduce((a, b) => a + b, 0) }
   })
-  const ranked = monthTotals.map((v, m) => ({ v, m })).sort((a, b) => b.v - a.v)
-  return { years, max, monthTotals, peakMonth: ranked[0].m, runnerUpMonth: ranked[1].m }
+  // Only years that have any data count, and this year only up to this month
+  const covered = new Array(12).fill(0)
+  years.forEach((y) => {
+    if (!y.total) return
+    for (let m = 0; m < 12; m++) if (y.year < now.getFullYear() || m <= now.getMonth()) covered[m]++
+  })
+  const monthAverages = monthTotals.map((v, m) => (covered[m] ? v / covered[m] : 0))
+  const monthsCovered = covered.reduce((a, b) => a + b, 0)
+  const typicalMonth = monthsCovered ? monthTotals.reduce((a, b) => a + b, 0) / monthsCovered : 0
+  const ranked = monthAverages.map((v, m) => ({ v, m })).sort((a, b) => b.v - a.v)
+  return { years, max, monthTotals, monthAverages, typicalMonth, peakMonth: ranked[0].m, runnerUpMonth: ranked[1].m }
 }
 
 export type Records = {

@@ -21,11 +21,7 @@
   const vsLastYear = $derived(g.lastYearByNow !== undefined ? g.year - g.lastYearByNow : undefined)
 
   const grid = $derived(seasonGrid(events, now))
-  const peakShare = $derived.by(() => {
-    const peak = grid.monthTotals[grid.peakMonth]
-    const next = grid.monthTotals[grid.runnerUpMonth]
-    return next ? peak / next : undefined
-  })
+
   // Five steps of colour; zero stays empty
   const level = (v: number) => (v <= 0 || !grid.max ? 0 : Math.min(4, Math.ceil((v / grid.max) * 4)))
 
@@ -82,7 +78,9 @@
       <section class="story-section">
         <h2 class="solo-heading">Your seasons</h2>
         <p class="solo-muted story-text">
-          {MONTHS[grid.peakMonth]} is your peak: {n(grid.monthTotals[grid.peakMonth])} {nouns} across every {MONTHS[grid.peakMonth]} you've tracked{#if peakShare && peakShare >= 1.2}, {peakShare >= 1.9 ? 'about twice' : `${peakShare.toFixed(1)}×`} your next-worst month, {MONTHS[grid.runnerUpMonth]}{/if}.
+          {MONTHS[grid.peakMonth]} is your worst month: about {n(grid.monthAverages[grid.peakMonth])} {nouns} in a typical
+          {MONTHS[grid.peakMonth]}, against {n(grid.typicalMonth)} in a typical month. Each square is one month; the
+          brighter, the more {nouns}.
         </p>
         <div class="season" role="table" aria-label="{nouns} by year and month">
           <div class="season-row season-head" role="row">

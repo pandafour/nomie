@@ -36,7 +36,8 @@
   import { TrackableStore } from '../domains/trackable/TrackableStore'
 </script>
 
-<Router>
+<!-- primary={false}: no automatic focus on each page's heading (iOS outlines it and taps get stuck on it) -->
+<Router primary={false}>
   <RouteControl />
   <Route path="/">
     {#if $SoloMode.on}
