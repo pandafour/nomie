@@ -32,6 +32,7 @@
   import SoloToday from '../domains/solo/solo-today.svelte'
   import SoloStory from '../domains/solo/solo-story.svelte'
   import SoloLog from '../domains/solo/solo-log.svelte'
+  import SoloSettings from '../domains/solo/solo-settings.svelte'
   import { SoloMode } from '../domains/solo/SoloStore'
   import { TrackableStore } from '../domains/trackable/TrackableStore'
 </script>
@@ -116,6 +117,14 @@
   </Route>
 
   <Route path="/settings">
+    {#if $SoloMode.on}
+      <SoloSettings />
+    {:else}
+      <Settings />
+    {/if}
+  </Route>
+  <!-- The full Nomie settings, reachable from the short one -->
+  <Route path="/settings/nomie">
     <Settings />
   </Route>
   <Route path="/settings/export">

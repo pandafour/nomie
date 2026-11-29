@@ -90,7 +90,7 @@
             {/each}
             <span role="columnheader"></span>
           </div>
-          {#each grid.years as y (y.year)}
+          {#each grid.years.filter((y) => y.total || $Prefs.soloShowEmptyYears) as y (y.year)}
             <div class="season-row" class:no-data={!y.total} role="row">
               <span class="season-year" role="rowheader">{y.year}</span>
               {#each y.months as v, i (i)}

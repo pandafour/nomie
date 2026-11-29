@@ -51,6 +51,7 @@ export type PreferencesStateType = {
   startPage?: 'track' | 'timeline' | 'history' | 'goals' | 'dashboard'
   ai?: AIConfig
   soloMode?: 'on' | 'off' // undefined: automatic, on when only one tracker is visible
+  soloShowEmptyYears?: boolean // Story: keep years with nothing logged in the season grid
 }
 
 const sideStorage = new SideStore('preferences')

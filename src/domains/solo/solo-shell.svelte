@@ -7,7 +7,7 @@
 
   /** Full-screen frame for Today, Story and Log: content that scrolls, tabs underneath */
   const { current, title, scroll = true } = $props<{
-    current: 'today' | 'story' | 'log'
+    current: 'today' | 'story' | 'log' | 'settings'
     title: string
     scroll?: boolean
   }>()
