@@ -8,7 +8,12 @@
   // import { onMount } from 'svelte'
   import { backupConfirmed, BackupDaysAgo, generateBackup } from '../../domains/backup/BackupStore'
   import { onMount } from 'svelte'
-  import { startBackupNotice } from '../../domains/backup/backup-notice'
+  import Storage from '../../domains/storage/storage'
+
+  // With CouchDB sync on, every log is copied to the sync server, which has its own
+  // nightly backup, so the "no recent backups" bar is just noise
+  const syncing = (): boolean =>
+    $Prefs.storageType === 'pouchdb' && Storage.local.get('pouchdb-remote')?.syncEnabled === true
 
   let visible = $state(false)
   let mounted = $state(false)
@@ -31,7 +36,8 @@
       dayWarning > -1 &&
       $LaunchCount > 5 &&
       lastBackupDaysBack >= dayWarning &&
-      !$Prefs.hideBackupMessage
+      !$Prefs.hideBackupMessage &&
+      !syncing()
     ) {
       visible = true
     } else {
@@ -42,7 +48,6 @@
   onMount(() => {
     setTimeout(() => {
       mounted = true
-      startBackupNotice()
     }, 4000)
   })
 </script>
