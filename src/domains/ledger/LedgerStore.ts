@@ -39,6 +39,7 @@ import type { Trackable } from '../trackable/Trackable.class'
 import { TrackableUsage } from '../usage/trackable-usage.class'
 import type { TrackableUsageMap } from '../usage/trackable-usage.class'
 import { getBookIdFromDate } from './ledger-books-to-get'
+import { invalidatePastYears } from '../usage/range/range-cache'
 
 import { loadToday } from '../usage/today/TodayStore'
 import { logAppendLocationIfNeeded } from './ledger-add-location'
@@ -192,6 +193,8 @@ const ledgerInit = () => {
      * @param {Date} previousEndDate
      */
     async updateLog(log: NLog, previousEndDate?) {
+      // An edited log can move into or out of a past year
+      invalidatePastYears()
       if (checkIfBlocked()) {
         promptForUpgrade()
         return false
@@ -326,6 +329,8 @@ const ledgerInit = () => {
      * TODO make this dry enough to put in its own ledgerTools function
      */
     async _saveLog(log: NLog, props?: SaveLogProps): Promise<{ log: NLog; date: string }> {
+      // A log saved into a past year changes that year's cached total
+      if (dayjs(log.end).year() !== dayjs().year()) invalidatePastYears()
       // Set up a holder for current state
 
       let currentState = state({
@@ -439,6 +444,7 @@ const ledgerInit = () => {
      * @param {Array} logs
      */
     async deleteLogs(logs) {
+      invalidatePastYears()
       // Set up target books
       let targets = {}
 

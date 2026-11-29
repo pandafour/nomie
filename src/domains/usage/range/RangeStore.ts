@@ -12,6 +12,7 @@ import Storage from '../../storage/storage'
 import logsToTrackableUsage from '../usage-utils'
 import type { TrackableUsageMap } from '../trackable-usage.class'
 import type { Trackable } from '../../trackable/Trackable.class'
+import { getCachedYear, setCachedYear } from './range-cache'
 
 /**
  * Totals for board buttons that count more than today.
@@ -47,13 +48,58 @@ export const loadRanges = async (props: LoadRangesProps) => {
   // that would pull a year (or every year) of books into the in-memory ledger and
   // change its hash, which makes the board reload
   const tools = new LedgerTools(Storage, NPaths.storage.book)
-  const query = async (start: Dayjs) => {
-    const result: any = await tools.query({ start, end: date.endOf('day'), caller: 'range-store' })
+  const query = async (start: Dayjs, end: Dayjs): Promise<TrackableUsageMap> => {
+    const result: any = await tools.query({ start, end, caller: 'range-store' })
     return logsToTrackableUsage(result.logs, { trackables: known, caller: '$RangeStore.loadRanges' })
   }
 
-  const year = needYear ? await query(date.startOf('year')) : {}
-  const all = needAll ? await query(dayjs(await LedgerStore.getFirstDate()).startOf('day')) : {}
+  // This year so far (also the newest piece of all-time)
+  const year = await query(date.startOf('year'), date.endOf('day'))
 
-  RangeStore.set({ year, all })
+  let all: TrackableUsageMap = {}
+  if (needAll) {
+    // Finished years come from the session cache; the key includes the tracker list,
+    // since the usage map depends on which trackers are known
+    const trackersKey = Object.keys(known).sort().join(',')
+    const firstYear = dayjs(await LedgerStore.getFirstDate()).year()
+    const pieces: Array<TrackableUsageMap> = []
+    for (let y = firstYear; y < date.year(); y++) {
+      const key = `${y}|${trackersKey}`
+      let usage = getCachedYear(key)
+      if (!usage) {
+        const start = dayjs(`${y}-01-01`).startOf('year')
+        usage = await query(start, start.endOf('year'))
+        setCachedYear(key, usage)
+      }
+      pieces.push(usage)
+    }
+    pieces.push(year)
+    all = mergeUsage(pieces)
+  }
+
+  RangeStore.set({ year: needYear ? year : {}, all })
+}
+
+/**
+ * Combine per-year usage into one total per trackable.
+ * Only what the board button reads (values and displayValue) is combined.
+ */
+const mergeUsage = (pieces: Array<TrackableUsageMap>): TrackableUsageMap => {
+  const values: { [tag: string]: Array<number> } = {}
+  const firsts: TrackableUsageMap = {}
+  pieces.forEach((usage) => {
+    Object.keys(usage).forEach((tag) => {
+      values[tag] = (values[tag] || []).concat(usage[tag].values)
+      firsts[tag] = firsts[tag] || usage[tag]
+    })
+  })
+  const merged: TrackableUsageMap = {}
+  Object.keys(values).forEach((tag) => {
+    const trackable = firsts[tag].trackable
+    merged[tag] = Object.assign(Object.create(Object.getPrototypeOf(firsts[tag])), firsts[tag], {
+      values: values[tag],
+      displayValue: trackable.formatValue(trackable.tallyValues(values[tag])),
+    })
+  })
+  return merged
 }
