@@ -26,6 +26,7 @@
     hideValue,
     className,
     compact,
+    hero = false,
     moreIcon = MoreVertical,
     oneTap,
     hoursUsed,
@@ -35,7 +36,7 @@
 
   const dispatch = createEventDispatcher()
 
-  let emojiSize = $derived(compact ? 30 : 36)
+  let emojiSize = $derived(hero ? 54 : compact ? 30 : 36)
 
   // Sparkline: daily totals (oldest first) drawn as a soft area along the bottom
   const showSpark = $derived(!compact && Array.isArray(spark) && spark.some((v: number) => v > 0))
@@ -63,7 +64,7 @@
   }
 </script>
 
-<div class="button-wrapper relative w-full flex-grow flex-shrink  {compact ? 'compact' : 'normal'}">
+<div class="button-wrapper relative w-full flex-grow flex-shrink  {compact ? 'compact' : 'normal'} {hero ? 'hero' : ''}">
   {#if !hideMore}
     <button
       type="button"
@@ -84,7 +85,7 @@
     ariaLabel={title || 'button'}
     title={title || 'button'}
     color="clear"
-    className="w-full {className} {compact ? 'compact' : 'normal'} shortcut-button {is.truthy(value)
+    className="w-full {className} {compact ? 'compact' : 'normal'} {hero ? 'hero' : ''} shortcut-button {is.truthy(value)
       ? 'has-value'
       : 'no-value bg-white dark:bg-black'}
   {compact ? 'compact' : ''}"
@@ -246,6 +247,52 @@
   }
   .shortcut-button.compact {
     @apply h-14;
+  }
+
+  /* Hero: the only tracker on a board gets the whole row and a bigger everything */
+  .shortcut-button.normal.hero {
+    height: 16.5rem;
+    border-radius: 1.75rem;
+  }
+  .shortcut-button.hero .emoji-holder {
+    top: 1.1rem;
+    left: 1.1rem;
+  }
+  /* Text sits above the 30-day wave instead of on top of it */
+  .shortcut-button.hero .title-value {
+    @apply px-5 pb-0;
+    bottom: 31%;
+  }
+  .shortcut-button.normal.hero .title {
+    font-size: 1.15rem;
+  }
+  .shortcut-button.normal.hero .value-sub {
+    @apply mt-1;
+    gap: 0.5rem;
+  }
+  .shortcut-button.normal.hero .value-sub .value {
+    font-size: 3.6rem;
+    letter-spacing: -0.035em;
+  }
+  .shortcut-button.hero .value-label {
+    font-size: 0.95rem;
+  }
+  .shortcut-button.hero .subtitle-line {
+    font-size: 0.95rem;
+    margin-top: 0.4rem;
+  }
+  .shortcut-button.hero .spark {
+    height: 30%;
+  }
+  .shortcut-button.hero .plus-one {
+    font-size: 2.4rem;
+    right: 1.6rem;
+    top: 4.2rem;
+  }
+  .button-wrapper.hero .more {
+    top: 0.6rem;
+    right: 0.6rem;
+    @apply w-12 h-12;
   }
   .shortcut-button .title-value {
     @apply leading-tight;

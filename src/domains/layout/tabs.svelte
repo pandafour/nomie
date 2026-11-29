@@ -27,7 +27,7 @@
   import { Prefs } from '../../domains/preferences/Preferences'
   import { Device } from '../../store/device-store'
   import { RunningTimers } from '../tracker/TrackerStore'
-  import { GoalScoreStore } from '../../domains/goals/GoalStore'
+  import { GoalScoreStore, GoalStore } from '../../domains/goals/GoalStore'
   import MenuOutline from '../../n-icons/MenuOutline.svelte'
 
   const { className = '' } = $props<{ className?: string }>()
@@ -122,6 +122,8 @@
           <IonIcon className="active" icon={BarChartSolid} />
         </AppTab>
 
+        <!-- Goals only takes a tab once there are goals (otherwise it lives under More) -->
+        {#if $GoalStore?.length || $Prefs.startPage === 'goals'}
         {#key $GoalScoreStore}
           <AppTab
             id="goals"
@@ -134,6 +136,7 @@
             <IonIcon className="active" icon={RibbonSolid} />
           </AppTab>
         {/key}
+        {/if}
 
         <AppTab id="settings" link={NPaths.routes.settings()} label={Lang.t('general.more', 'More')}>
           <IonIcon className="inactive" icon={MenuOutline} />

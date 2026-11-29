@@ -26,6 +26,7 @@
   import NvirtualList from '../../components/nvirtual-list/nvirtual-list.svelte'
   import { UsageStore } from '../usage/UsageStore'
   import ListItemLog from '../../components/list-item-log/list-item-log.svelte'
+  import LogGroupList from '../../components/list-item-log/log-group-list.svelte'
   import { textToId } from '../../utils/text/text'
 
   import ListItem from '../../components/list-item/list-item.svelte'
@@ -146,7 +147,10 @@
 
     {#if filters.notes}
       <div class="notes">
-        {#each item.logs.filter((nlog) => {
+        <LogGroupList
+          itemClass="px-4 py-2"
+          hideTrackables={filters.trackables}
+          logs={item.logs.filter((nlog) => {
           if (filters.trackables) return nlog.hasNote
           return true
         }).sort((a,b)=>{
@@ -155,11 +159,8 @@
           } else {
             return a.end < b.end ? 1 : -1
           }
-        }) as log}
-          <div class="px-4 py-2">
-            <ListItemLog {log} hideTrackables={filters.trackables} />
-          </div>
-        {/each}
+        })}
+        />
       </div>
     {/if}
     <!-- {#if filters.maps}

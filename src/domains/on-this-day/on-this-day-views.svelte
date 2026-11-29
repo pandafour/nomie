@@ -9,6 +9,7 @@
   import Grid from '../../components/grid/grid.svelte'
   import { People } from '../../components/icon/nicons'
   import ListItemLog from '../../components/list-item-log/list-item-log.svelte'
+  import LogGroupList from '../../components/list-item-log/log-group-list.svelte'
   
 
   import { tokenToTrackable } from '../../modules/tokenizer/tokenToTrackable'
@@ -128,16 +129,8 @@
     <slot name="empty" />
   {:else}
     <Container className="p-2 py-4 space-y-4">
-      {#each logs as note}
-        <!-- Loop over the logs for this day -->
-        <ListItemLog
-          className="mb-2"
-          log={note}
-          on:textClick={(evt) => {
-            showTrackablePopmenu(tokenToTrackable(evt.detail, $TrackableStore.trackables))
-          }}
-        />
-      {/each}
+      <!-- The logs for this day; quick runs of one tracker show as one burst card -->
+      <LogGroupList {logs} />
     </Container>
   {/if}
   

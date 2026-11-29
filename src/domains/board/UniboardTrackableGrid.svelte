@@ -85,6 +85,11 @@
     return [todayText, ago].filter(Boolean).join(' · ') || undefined
   }
 
+  // A board with a single tracker shows it as one big button across the row
+  const hero = $derived(
+    !searching && !$Prefs.compactTrackers && trackables.filter((t: Trackable) => t && t.tag).length === 1
+  )
+
   // What floats up from the button when a one-tap tracker logs
   const buttonTapLabel = (trackable: Trackable) => {
     const tracker = trackable.tracker
@@ -98,11 +103,12 @@
 {#if !trackables.length}
   <slot name="no-results" />
 {/if}
-<div class="item-grid">
+<div class="item-grid" class:hero-grid={hero}>
   {#each trackables as trackable, index}
     {#if trackable && trackable.tag}
       <ShortcutButton
         compact={$Prefs.compactTrackers}
+        {hero}
         id="{trackable.type}-{`${trackable.tag}`.replace(/(\#|\@|\+)/gi, '')}"
         title={trackable.label}
         hoursUsed={$TodayStore.usage[trackable.tag] ? $TodayStore.usage[trackable.tag].hours : []}
@@ -136,7 +142,17 @@
     {/if}
   {/each}
 
-  {#if !hideAdd && !searching}
+  {#if !hideAdd && !searching && hero}
+    <button
+      class="hero-add"
+      on:click={() => {
+        dispatch('add')
+      }}
+    >
+      <IonIcon icon={AddIcon} size={16} />
+      <span>Add a tracker</span>
+    </button>
+  {:else if !hideAdd && !searching}
     <button
       class="addButton filler border border-gray-500 rounded-2xl flex items-center justify-center opacity-25 hover:opacity-100 {$Prefs.compactTrackers
         ? 'h-14'
@@ -151,6 +167,18 @@
 </div>
 
 <style lang="postcss" global>
+  .item-grid.hero-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    max-width: 34rem;
+    margin-left: auto;
+    margin-right: auto;
+    @apply px-3 pt-3;
+  }
+  .item-grid.hero-grid .hero-add {
+    @apply flex items-center justify-center gap-1.5 mx-auto mt-2 px-4 py-2 rounded-full;
+    @apply text-sm font-medium text-gray-500;
+    @apply opacity-70 hover:opacity-100 focus:outline-none;
+  }
   .tracker-list-item.in-note .tracker-label {
     font-weight: bold;
     color: var(--tracker-color);

@@ -45,6 +45,7 @@
   import { AppVersion } from '../../modules/app-version/app-version'
 
   import AwardsPreviewList from '../awards/components/awards-preview-list.svelte'
+  import { GoalStore } from '../goals/GoalStore'
   import { enabledBetaFeatures, Prefs } from '../preferences/Preferences'
   import { showImportModal } from '../import-export/ImporterStore'
   import { deleteEverything } from './settings-functions'
@@ -191,6 +192,15 @@
             <List solo outside>
               <AwardsPreviewList />
             </List>
+
+            <!-- Goals has no tab until there is a goal, so it lives here until then -->
+            {#if !$GoalStore?.length}
+              <List solo className="mt-4">
+                <ListItem detail clickable on:click={() => navigate('/goals')} title="Goals">
+                  <span slot="left">🎯</span>
+                </ListItem>
+              </List>
+            {/if}
 
             <!-- Sign-in and Register Block  -->
             <List solo className="mt-4">
