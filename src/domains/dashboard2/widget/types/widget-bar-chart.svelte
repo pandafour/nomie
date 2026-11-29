@@ -23,11 +23,17 @@
   $effect(() => {
     // Explicitly reference usage to ensure dependency tracking
     if (usage && widget) {
-      if (['last-365', 'this-year', 'last-year'].indexOf(widget.timeframe.details.id) > -1) {
+      const start = widget.getStartDate($Prefs.weekStarts)
+      const end = widget.getEndDate($Prefs.weekStarts)
+      const spanDays = Math.abs(end.diff(start, 'day'))
+      if (spanDays > 400) {
+        // Multi-year ranges (All Time, long custom ranges): one bar per month
+        reverseUsage = usage.reverse().groupBy('month', 'YYYY-MM').backfill(start.toDate(), end.toDate())
+      } else if (['last-365', 'this-year', 'last-year'].indexOf(widget.timeframe.details.id) > -1 || spanDays > 92) {
         reverseUsage = usage
           .reverse()
           .groupBy('week', 'YYYY-MM-D')
-          .backfill(widget.getStartDate($Prefs.weekStarts).toDate(), widget.getEndDate($Prefs.weekStarts).toDate())
+          .backfill(start.toDate(), end.toDate())
       } else {
         reverseUsage = usage
           .reverse()

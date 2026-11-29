@@ -51,6 +51,20 @@ export type WidgetPayloadType = {
   tokens?: Array<Token>
   data?: any
   pointer?: any
+  customStart?: string
+  customEnd?: string
+}
+
+/**
+ * First log date, from the cache LedgerStore.getFirstDate() keeps (refreshed every
+ * couple of days). Read synchronously because timeframe is a getter.
+ */
+const firstLogDate = (): Dayjs => {
+  try {
+    const cached = JSON.parse(localStorage.getItem('storage/firstBook') || 'null')
+    if (cached?.date && dayjs(cached.date).isValid()) return dayjs(cached.date)
+  } catch (e) {}
+  return dayjs().subtract(10, 'year')
 }
 
 export class WidgetClass {
@@ -76,6 +90,8 @@ export class WidgetClass {
   public loading?: boolean = false
   public data?: any;
   public pointer?: any;
+  public customStart?: string // YYYY-MM-DD, for timeRange 'custom'
+  public customEnd?: string // YYYY-MM-DD, for timeRange 'custom'
 
   constructor(payload?: WidgetPayloadType) {
     payload = payload || {}
@@ -90,6 +106,8 @@ export class WidgetClass {
     }
     this.data = payload.data || {};
     this.pointer = payload.pointer || "";
+    this.customStart = payload.customStart
+    this.customEnd = payload.customEnd
     this.compareValue = payload.compareValue
     this.compareOverColor = payload.compareOverColor
     this.compareUnderColor = payload.compareUnderColor
@@ -113,6 +131,18 @@ export class WidgetClass {
 
   get timeframe(): { start: Dayjs; end: Dayjs; details: WidgetTimeFrame } {
     let timeFrame: WidgetTimeFrameConfig = timeFrames.find((t) => t.id == this.timeRange)
+    if (this.timeRange === 'all-time') {
+      timeFrame = { ...timeFrame, start: { date: firstLogDate(), startOf: 'day' } }
+    } else if (this.timeRange === 'custom') {
+      const start = this.customStart ? dayjs(this.customStart) : dayjs().subtract(29, 'day')
+      const end = this.customEnd ? dayjs(this.customEnd) : dayjs()
+      timeFrame = {
+        ...timeFrame,
+        label: `${start.format('MMM D, YYYY')} to ${end.format('MMM D, YYYY')}`,
+        start: { date: start, startOf: 'day' },
+        end: { date: end, endOf: 'day' },
+      }
+    }
     let res = new WidgetTimeFrame(timeFrame)
     return {
       end: res.end.toDate(),

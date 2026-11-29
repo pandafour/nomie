@@ -96,7 +96,9 @@
   }
 
   const showTimeframeMenu = (evt) => {
-    const buttons = timeFrames.map((tf) => {
+    const buttons = timeFrames
+      .filter((tf) => tf.id !== 'custom' || (widget.customStart && widget.customEnd))
+      .map((tf) => {
       return {
         title: tf.label,
         async click() {

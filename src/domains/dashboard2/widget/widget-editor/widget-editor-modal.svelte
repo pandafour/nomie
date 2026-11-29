@@ -314,6 +314,19 @@
             <option value={timeFrame.id}>{timeFrame.label}</option>
           {/each}
         </Input>
+        {#if editingWidget.timeRange === 'custom'}
+          <Divider left={18} />
+          <ListItem bg="transparent" title="From" className="pl-6">
+            <div slot="right">
+              <input type="date" class="widget-custom-date bg-transparent" bind:value={editingWidget.customStart} />
+            </div>
+          </ListItem>
+          <ListItem bg="transparent" title="To" className="pl-6">
+            <div slot="right">
+              <input type="date" class="widget-custom-date bg-transparent" bind:value={editingWidget.customEnd} />
+            </div>
+          </ListItem>
+        {/if}
         {#if activeType && activeType.id == 'value' && editingWidget.timeRange && ['today', 'yesterday'].indexOf(editingWidget.timeRange) == -1}
           <Divider left={18} />
           <ListItem bg="transparent" title="Include Daily Average" className="pl-6">

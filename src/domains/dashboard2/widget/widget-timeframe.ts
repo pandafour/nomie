@@ -28,9 +28,10 @@ export class WidgetTimeFrame {
    * @returns
    */
   public getLabel(): string {
-    let defaultDate = this.start.date
-      ? `${this.start.date.format('MMM DD')} to ${this.end.date.format('MMM DD YYYY')}`
-      : 'Unknown'
+    let defaultDate =
+      this.start.date && this.end.date
+        ? `${this.start.date.format('MMM DD')} to ${this.end.date.format('MMM DD YYYY')}`
+        : 'Unknown'
     return this.label || defaultDate
   }
 }
@@ -52,6 +53,8 @@ export type TimeFramesType =
   | 'this-year'
   | 'last-month'
   | 'last-year'
+  | 'all-time'
+  | 'custom'
   | string
 
 /**
@@ -190,6 +193,21 @@ export const timeFrames: Array<WidgetTimeFrameConfig> = [
       subtract: [1, 'month'],
       endOf: 'month',
     },
+  },
+  {
+    // Start is filled in from the first log (see WidgetClass.timeframe)
+    id: 'all-time',
+    dayCount: 3650,
+    label: 'All Time',
+    end: {
+      endOf: 'day',
+    },
+  },
+  {
+    // Dates come from the widget's customStart / customEnd
+    id: 'custom',
+    dayCount: 30,
+    label: 'Custom Dates',
   },
   {
     id: 'last-year',
