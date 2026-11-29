@@ -17,7 +17,7 @@
   } from './boardActions'
   import { ActiveBoard, CombinedBoards, initUniboardStore, setActiveBoard, UniboardStore } from './UniboardStore'
   import { Lang } from '../../store/lang'
-  import { toTrackableArray } from '../trackable/trackable-utils'
+  import { toTrackableArray, isHiddenTrackable } from '../trackable/trackable-utils'
   import Spinner from '../../components/spinner/spinner.svelte'
   import Swiper from '../../components/swiper/swiper.svelte'
   import Menu from '../../components/menu/menu.svelte'
@@ -51,7 +51,9 @@
 
   // Elements whose trackable still exists; stale tags from deleted trackables don't count
   let liveElementCount = $derived(
-    ($ActiveBoard?.elements || []).filter((tag) => Object.values($TrackableStore.trackables).some((t) => t.tag === tag)).length
+    ($ActiveBoard?.elements || []).filter((tag) =>
+      Object.values($TrackableStore.trackables).some((t) => t.tag === tag && !isHiddenTrackable(t))
+    ).length
   )
 
   $effect(() => {
@@ -60,7 +62,7 @@
       const activeBoard = $ActiveBoard
       trackables = toTrackableArray($TrackableStore.trackables)
         .filter((trackable) => {
-          return filter(trackable)
+          return !isHiddenTrackable(trackable) && filter(trackable)
         })
         .map((trackable) => {
           return trackable

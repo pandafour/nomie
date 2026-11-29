@@ -1,6 +1,7 @@
 <svelte:options runes={true} />
 
 <script lang="ts">
+  import { isHiddenTrackable } from '../trackable/trackable-utils'
   import Avatar from '../../components/avatar/avatar.svelte'
   import dayjs from 'dayjs'
 
@@ -47,7 +48,8 @@
   // Trackers that count things (tick and value)
   const countable = $derived(
     Object.values($TrackableStore.trackables || {}).filter(
-      (t: Trackable) => t.type === 'tracker' && ['tick', 'value'].includes(t.tracker?.type)
+      (t: Trackable) =>
+        t.type === 'tracker' && ['tick', 'value'].includes(t.tracker?.type) && !isHiddenTrackable(t)
     ) as Array<Trackable>
   )
 

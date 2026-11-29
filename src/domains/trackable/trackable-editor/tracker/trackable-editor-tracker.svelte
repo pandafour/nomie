@@ -656,17 +656,22 @@
     </section>
   {/if}
 
-  <!-- {#if advanced}
-    <section>
-      <List solo>
-        <ListItem bg="transparent" id="hide-all-board" title={Lang.t('tracker.hide-on-all-board', 'Hide on All Board')}>
-          <div slot="right">
-            <NToggle bind:value={tracker.hidden} />
-          </div>
-        </ListItem>
-        <p class="list-note" slot="bottom">Exclude this tracker from showing up on the 'All Board'</p>
-      </List>
-    </section>
-  {/if} -->
+  <section aria-label="Hide tracker">
+    <List solo className="p-1">
+      <ListItem
+        id="hide-tracker"
+        title={Lang.t('tracker.hide-tracker', 'Hide Tracker')}
+        className="leading1"
+        description={Lang.t(
+          'tracker.hide-tracker-description',
+          'Keeps its history, but leaves it out of boards, Insights and suggestions.'
+        )}
+      >
+        <div slot="right">
+          <NToggle bind:value={tracker.hidden} />
+        </div>
+      </ListItem>
+    </List>
+  </section>
   </main>
 {/key}

@@ -8,7 +8,7 @@
   import type { Trackable } from '../../domains/trackable/Trackable.class'
   import TrackableAvatar from '../avatar/trackable-avatar.svelte'
 
-  import { toTrackableArray } from '../../domains/trackable/trackable-utils'
+  import { isHiddenTrackable, toTrackableArray } from '../../domains/trackable/trackable-utils'
   import { removePrefix } from '../../utils/text/text'
   import { encodeRegex } from '../../utils/regex'
   import { slide } from 'svelte/transition'
@@ -40,7 +40,7 @@
     try {
       return toTrackableArray($TrackableStore.trackables).filter((t) => {
         const term = removePrefix(searchTag)
-        return t.id?.search(encodeRegex(term)) > -1
+        return !isHiddenTrackable(t) && t.id?.search(encodeRegex(term)) > -1
       })
     } catch (e) {
       console.error(e)

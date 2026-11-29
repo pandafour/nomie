@@ -12,7 +12,7 @@ import type { Trackable } from '../trackable/Trackable.class'
 import { dedupArray } from '../../utils/array/array_utils'
 import nid from '../../modules/nid/nid'
 import { objectHash } from '../../modules/object-hash/object-hash'
-import { toTrackableArray } from '../trackable/trackable-utils'
+import { isHiddenTrackable, toTrackableArray } from '../trackable/trackable-utils'
 
 import { getRawPrefs, type PreferencesStateType } from '../preferences/Preferences'
 
@@ -246,7 +246,7 @@ export const initUniboardStore = async (knownTrackables: ITrackables) => {
       label: 'All',
       icon: AllBoardIcon,
       id: '_all',
-      elements: trackables.filter((t) => t.type === 'tracker').map((t) => t.tag),
+      elements: trackables.filter((t) => t.type === 'tracker' && !isHiddenTrackable(t)).map((t) => t.tag),
     }
 
     if (s.boards.find((b) => b.id == getLastBoardId())) {
@@ -279,7 +279,7 @@ const runMainBoardSync = async (knownTrackables: ITrackables) => {
   const all = toTrackableArray(knownTrackables)
   if (!all.length) return
   const known = new Set(all.map((t) => t.tag))
-  const tags = all.filter((t) => t.type === 'tracker').map((t) => t.tag)
+  const tags = all.filter((t) => t.type === 'tracker' && !isHiddenTrackable(t)).map((t) => t.tag)
 
   const seenRaw = localStorage.getItem(MAIN_SEEN_TRACKERS_KEY)
   const seen: Array<string> | null = seenRaw ? JSON.parse(seenRaw) : null

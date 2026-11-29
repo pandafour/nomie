@@ -37,7 +37,7 @@
 
   const dispatch = createEventDispatcher()
 
-  let emojiSize = $derived(hero ? 54 : compact ? 30 : 36)
+  let emojiSize = $derived(hero ? 76 : compact ? 30 : 36)
 
   // Sparkline: daily totals (oldest first) drawn as a soft area along the bottom
   const showSpark = $derived(!compact && Array.isArray(spark) && spark.some((v: number) => v > 0))
@@ -252,47 +252,48 @@
 
   /* Hero: the only tracker on a board gets the whole row and a bigger everything */
   .shortcut-button.normal.hero {
-    height: 16.5rem;
-    border-radius: 1.75rem;
+    /* Most of a phone screen, without pushing the add link off the bottom */
+    height: clamp(20rem, 60vh, 34rem);
+    border-radius: 2rem;
   }
   .shortcut-button.hero .emoji-holder {
-    top: 1.1rem;
-    left: 1.1rem;
+    top: 1.4rem;
+    left: 1.4rem;
   }
   /* Text sits above the 30-day wave instead of on top of it */
   .shortcut-button.hero .title-value {
-    @apply px-5 pb-0;
+    @apply px-6 pb-0;
     bottom: 31%;
   }
   .shortcut-button.normal.hero .title {
-    font-size: 1.15rem;
+    font-size: 1.5rem;
   }
   .shortcut-button.normal.hero .value-sub {
     @apply mt-1;
     gap: 0.5rem;
   }
   .shortcut-button.normal.hero .value-sub .value {
-    font-size: 3.6rem;
-    letter-spacing: -0.035em;
+    font-size: 5.25rem;
+    letter-spacing: -0.04em;
   }
   .shortcut-button.hero .value-label {
-    font-size: 0.95rem;
+    font-size: 1.1rem;
   }
   .shortcut-button.hero .subtitle-line {
-    font-size: 0.95rem;
-    margin-top: 0.4rem;
+    font-size: 1.1rem;
+    margin-top: 0.5rem;
   }
   .shortcut-button.hero .spark {
     height: 30%;
   }
   .shortcut-button.hero .plus-one {
-    font-size: 2.4rem;
-    right: 1.6rem;
-    top: 4.2rem;
+    font-size: 3rem;
+    right: 1.8rem;
+    top: 5.5rem;
   }
   .button-wrapper.hero .more {
-    top: 0.6rem;
-    right: 0.6rem;
+    top: 0.9rem;
+    right: 0.9rem;
     @apply w-12 h-12;
   }
   .shortcut-button .title-value {

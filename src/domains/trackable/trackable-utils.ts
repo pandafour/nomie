@@ -24,6 +24,10 @@ export type ITrackables = {
  * @param trackables
  * @returns
  */
+/** Trackers the user has hidden: history stays, but they're left out of boards, Insights and suggestions */
+export const isHiddenTrackable = (trackable?: Trackable): boolean =>
+  !!trackable && trackable.type === 'tracker' && trackable.tracker?.hidden === true
+
 export const toTrackableArray = (trackables: ITrackables): Array<Trackable> => {
   return Object.keys(trackables).map((key) => {
     const trackable = trackables[key]
