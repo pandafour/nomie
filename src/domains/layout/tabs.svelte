@@ -29,6 +29,9 @@
   import { RunningTimers } from '../tracker/TrackerStore'
   import { GoalScoreStore, GoalStore } from '../../domains/goals/GoalStore'
   import MenuOutline from '../../n-icons/MenuOutline.svelte'
+  import SoloTabs from '../solo/solo-tabs.svelte'
+  import { SoloMode } from '../solo/SoloStore'
+  import '../solo/solo.css'
 
   const { className = '' } = $props<{ className?: string }>()
 
@@ -70,7 +73,12 @@
   })
 </script>
 
-{#if state.mounted && $Device.width < 900}
+{#if state.mounted && $SoloMode.on}
+  <!-- One-tracker app: its own tabs on every page -->
+  <div class="solo solo-tabs-host" style="--solo-spray:{$SoloMode.trackable?.color || '#00BCD4'}">
+    <SoloTabs current={path.startsWith('/settings') ? 'settings' : ''} />
+  </div>
+{:else if state.mounted && $Device.width < 900}
   <nav id="app-tabs" class={className}>
     <Container size="sm">
       <div class="flex items-center w-full justify-items-stretch">

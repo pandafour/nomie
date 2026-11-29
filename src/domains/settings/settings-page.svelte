@@ -2,6 +2,8 @@
 
 <script lang="ts">
   import IconTile from '../../components/icon/icon-tile.svelte'
+  import ButtonGroup from '../../components/button-group/button-group.svelte'
+  import { SoloMode, setSoloMode } from '../solo/SoloStore'
   import { navigate } from '../../vendor/svelte-navigator'
 
   import SettingsTweakList from './settings-tweak-list.svelte'
@@ -189,6 +191,33 @@
                 </Button>
               </div>
             </ListItem> -->
+
+            <!-- One-tracker layout (Today, Story, Log) -->
+            <List solo className="mb-4">
+              <ListItem
+                title="Simple layout"
+                description={$SoloMode.on
+                  ? `Today, Story and Log for ${$SoloMode.trackable?.label || 'your tracker'}.`
+                  : 'Today, Story and Log for one tracker. Auto turns it on when only one tracker is visible.'}
+              >
+                <IconTile slot="left" name="sneeze" color={$SoloMode.trackable?.color || '#00BCD4'} />
+              </ListItem>
+              <div class="px-4 pb-3">
+                <ButtonGroup
+                  buttons={[
+                    ['Auto', undefined],
+                    ['On', 'on'],
+                    ['Off', 'off'],
+                  ].map(([label, mode]) => ({
+                    label,
+                    active: $Prefs.soloMode === mode,
+                    click() {
+                      setSoloMode(mode)
+                    },
+                  }))}
+                />
+              </div>
+            </List>
 
             <List solo outside>
               <AwardsPreviewList />

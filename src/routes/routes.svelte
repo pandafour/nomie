@@ -29,12 +29,21 @@
   import Setup from './setup.svelte'
   import TestAi from './test-ai.svelte'
   import NomieBlockly from './nomie-blockly.svelte'
+  import SoloToday from '../domains/solo/solo-today.svelte'
+  import SoloStory from '../domains/solo/solo-story.svelte'
+  import SoloLog from '../domains/solo/solo-log.svelte'
+  import { SoloMode } from '../domains/solo/SoloStore'
+  import { TrackableStore } from '../domains/trackable/TrackableStore'
 </script>
 
 <Router>
   <RouteControl />
   <Route path="/">
-    {#if $Prefs.startPage === 'track'}
+    {#if $SoloMode.on}
+      <SoloToday />
+    {:else if !$TrackableStore.ready && $Prefs.soloMode !== 'off'}
+      <!-- Trackers still loading: don't flash the classic board before the one-tracker app -->
+    {:else if $Prefs.startPage === 'track'}
       <!-- <Track /> -->
       <Track />
     {:else if $Prefs.startPage === 'dashboard'}
@@ -49,6 +58,12 @@
       <!-- <Track /> -->
       <Track />
     {/if}
+  </Route>
+  <Route path="/story">
+    <SoloStory />
+  </Route>
+  <Route path="/log">
+    <SoloLog />
   </Route>
   <Route path="/track">
     <!-- <Track /> -->

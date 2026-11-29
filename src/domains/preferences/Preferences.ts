@@ -50,6 +50,7 @@ export type PreferencesStateType = {
   onboarded?: boolean
   startPage?: 'track' | 'timeline' | 'history' | 'goals' | 'dashboard'
   ai?: AIConfig
+  soloMode?: 'on' | 'off' // undefined: automatic, on when only one tracker is visible
 }
 
 const sideStorage = new SideStore('preferences')

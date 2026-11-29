@@ -393,7 +393,7 @@ const ledgerInit = () => {
           /** Fire off Notifications and hooks Save */
           const undoLastUsedItems = updateLastUsed(log)
 
-          showToast({
+          if (!props?.quiet) showToast({
             message: `${Lang.t('general.saved', 'Saved')}: ${textUtils.truncate(log.note, 100)}`,
             timeout: 2200,
             type: 'success',
@@ -613,6 +613,7 @@ type LogSaveResponseType = { log: NLog; date: string }
 
 type SaveLogProps = {
   silent?: boolean
+  quiet?: boolean // no "Saved" toast; the caller shows its own feedback
 }
 /**
  * Save a Log

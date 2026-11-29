@@ -61,6 +61,9 @@ export default defineConfig({
         // HTML - always network first (want latest version)
         navigateFallback: '/index.html',
         maximumFileSizeToCacheInBytes: 20 * 1024 * 1024, // 20 MB for large JS bundle
+        // Default patterns plus the app's own font, so it works offline too
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        globIgnores: ['**/*vietnamese*.woff2'],
 
         // Caching strategies for different asset types
         runtimeCaching: [

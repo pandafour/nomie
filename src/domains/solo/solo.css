@@ -1,0 +1,67 @@
+@import '@fontsource-variable/bricolage-grotesque/standard.css';
+
+/*
+ * The one-tracker app. Night air in the dark, tissue paper in the light.
+ * --solo-spray is the tracker's own colour (set inline on .solo).
+ */
+.solo {
+  --solo-bg: #eef3f6;
+  --solo-raised: #ffffff;
+  --solo-ink: #102233;
+  --solo-muted: #5b7083;
+  --solo-faint: #c9d6df;
+  --solo-pollen: #b98400;
+  --solo-on-spray: #ffffff;
+  --solo-font: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  font-family: var(--solo-font);
+  font-optical-sizing: auto;
+  background: var(--solo-bg);
+  color: var(--solo-ink);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dark .solo {
+  --solo-bg: #0c1a28;
+  --solo-raised: #13263a;
+  --solo-ink: #e8f1f6;
+  --solo-muted: #8197ac;
+  --solo-faint: #23394f;
+  --solo-pollen: #f2c14e;
+}
+
+/* Condensed, heavy numerals: the one loud thing on each screen */
+.solo .solo-figure {
+  font-weight: 800;
+  font-stretch: 75%;
+  font-variation-settings: 'opsz' 96;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 0.82;
+}
+
+.solo .solo-heading {
+  font-weight: 700;
+  font-stretch: 90%;
+  font-size: 1.35rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.solo .solo-muted {
+  color: var(--solo-muted);
+}
+
+.solo button:focus {
+  outline: none;
+}
+/* The rest of the app draws a blue focus ring with box-shadow; not in here */
+.solo button:not(.press):focus {
+  box-shadow: none;
+}
+.solo button:focus-visible,
+.solo a:focus-visible {
+  outline: 2px solid var(--solo-spray);
+  outline-offset: 3px;
+}
