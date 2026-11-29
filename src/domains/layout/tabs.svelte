@@ -15,6 +15,8 @@
   import {
     AppsOutline,
     AppsSolid,
+    BarChartOutline,
+    BarChartSolid,
     CalendarOutline,
     CalendarSolid,
     EaselOutline,
@@ -114,6 +116,11 @@
           <IonIcon className="inactive" icon={BarChartOutline} />
           <IonIcon className="active" icon={BarChartSolid} />
         </AppTab> -->
+
+        <AppTab id="insights" link={'/insights'} label={Lang.t('tabs.insights', 'Insights')}>
+          <IonIcon className="inactive" icon={BarChartOutline} />
+          <IonIcon className="active" icon={BarChartSolid} />
+        </AppTab>
 
         {#key $GoalScoreStore}
           <AppTab

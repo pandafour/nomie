@@ -16,6 +16,7 @@
   import Timeline from './Timeline.svelte'
   import Goals from './Goals.svelte'
   import Analytics from './Analytics.svelte'
+  import Insights from './Insights.svelte'
   import AfterNomie from './AfterNomie.svelte'
   import Tests from './tests/tests.svelte'
   import Uoms from './Uoms.svelte'
@@ -55,6 +56,9 @@
   </Route>
   <Route path="/analytics">
     <Analytics />
+  </Route>
+  <Route path="/insights">
+    <Insights />
   </Route>
   <Route path="/afternomie">
     <AfterNomie />

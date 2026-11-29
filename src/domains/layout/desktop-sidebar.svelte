@@ -13,8 +13,8 @@
 
   import AppsOutline from '../../n-icons/AppsOutline.svelte'
   import AppsSolid from '../../n-icons/AppsSolid.svelte'
-  //import BarChartSolid from '../../n-icons/BarChartSolid.svelte'
-  //import BarChartOutline from '../../n-icons/BarChartOutline.svelte'
+  import BarChartSolid from '../../n-icons/BarChartSolid.svelte'
+  import BarChartOutline from '../../n-icons/BarChartOutline.svelte'
   import CubeOutline from '../../n-icons/CubeOutline.svelte'
   import CubeSolid from '../../n-icons/CubeSolid.svelte'
 
@@ -117,6 +117,13 @@
       title: Lang.t('tabs.goals', 'Goals'),
       icon: RibbonOutline,
       activeIcon: RibbonSolid,
+    },
+    {
+      id: 'insights',
+      path: '/insights',
+      title: Lang.t('tabs.insights', 'Insights'),
+      icon: BarChartOutline,
+      activeIcon: BarChartSolid,
     },
     {
       id: 'analytics',
