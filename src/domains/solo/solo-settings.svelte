@@ -13,17 +13,19 @@
   import { BackupDaysAgo, generateBackup } from '../backup/BackupStore'
   import { AppVersion } from '../../modules/app-version/app-version'
   import Storage from '../storage/storage'
+  import Remote from '../../modules/remote/remote'
 
   /** The few settings a one-tracker app needs; everything else is one tap away */
   const trackable = $derived($SoloMode.trackable)
 
-  // Sync: CouchDB/PouchDB keeps its remote in local storage
+  // Sync: CouchDB/PouchDB keeps its remote in local storage. Read it the way the
+  // sync engine does (the saved shape has `url`; older ones had `host`).
   const sync = $derived.by(() => {
     if ($Prefs.storageType !== 'pouchdb') return { on: false, where: '' }
     try {
-      const remote: any = Storage.local.get('pouchdb-remote')
-      const host = remote?.host ? new URL(remote.host).host : ''
-      return { on: !!(remote && remote.syncEnabled !== false && host), where: host }
+      const remote = new Remote(Storage.local.get('pouchdb-remote'))
+      const where = remote.url?.host || ''
+      return { on: !!(remote.syncEnabled && where), where }
     } catch (e) {
       return { on: false, where: '' }
     }
@@ -74,8 +76,14 @@
       <button type="button" class="sset-row" on:click={() => navigate('/settings/nomie#data-marker')}>
         <span class="sset-dot" class:on={sync.on}></span>
         <span class="sset-text">
-          <span class="sset-label">{sync.on ? 'Syncing' : 'Not syncing'}</span>
-          <span class="sset-sub">{sync.on ? `With ${sync.where}` : 'Your sneezes stay on this device'}</span>
+          <span class="sset-label">{sync.on ? 'Syncing' : sync.where ? 'Sync is off' : 'Not syncing'}</span>
+          <span class="sset-sub"
+            >{sync.on
+              ? `With ${sync.where}`
+              : sync.where
+                ? `Set up with ${sync.where}, but switched off`
+                : 'Your sneezes stay on this device'}</span
+          >
         </span>
         <IonIcon icon={ChevronForwardOutline} size={18} className="sset-chevron" />
       </button>
