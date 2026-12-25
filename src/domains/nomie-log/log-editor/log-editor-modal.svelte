@@ -49,7 +49,7 @@
   import IonIcon from '../../../components/icon/ion-icon.svelte'
 
   import MagnetOutline from '../../../n-icons/MagnetOutline.svelte'
-  import locate from '../../../modules/locate/locate'
+  import { locateQuietly } from '../../../modules/locate/locate'
   import { findNearestLocationHeavy } from '../../locations/LocationStore'
   import CloseOutline from '../../../n-icons/CloseOutline.svelte'
 
@@ -99,8 +99,8 @@
         getLocation = false
       }
       if (getLocation) {
-        const geo = await locate()
-        if (geo.latitude) {
+        const geo = await locateQuietly()
+        if (geo?.latitude) {
           workingLog.lat = geo.latitude
           workingLog.lng = geo.longitude
           let location = await findNearestLocationHeavy({ lat: geo.latitude, lng: geo.longitude })

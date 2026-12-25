@@ -2,7 +2,7 @@ import Location from '../locations/LocationClass'
 import type NLog from '../nomie-log/nomie-log'
 
 import { findNearestLocationHeavy } from '../locations/LocationStore'
-import locate from '../../modules/locate/locate'
+import { locateQuietly } from '../../modules/locate/locate'
 import { getRawPrefs } from '../preferences/Preferences'
 
 /**
@@ -18,7 +18,8 @@ export async function logAppendLocationIfNeeded(log: NLog): Promise<NLog> {
   if (shouldLocate) {
     try {
       // Get the Location
-      let theLoc: any = await locate()
+      let theLoc: any = await locateQuietly()
+      if (!theLoc) return log
       // make it a location
       let location = new Location({ lat: theLoc.latitude, lng: theLoc.longitude })
       // Find any favorited that are super close

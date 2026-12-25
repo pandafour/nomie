@@ -11,6 +11,7 @@
   import { Interact } from '../../store/interact'
 
   import tick from '../../utils/tick/tick'
+  import locate from '../../modules/locate/locate'
 
   import List from '../../components/list/list.svelte'
   import { Prefs, setDocumentTheme, type ThemeTypes } from '../preferences/Preferences'
@@ -91,7 +92,12 @@
 
   <ListItem bottomLine={16} title={Lang.t('settings.use-location', 'Use Location')}>
     <div slot="right" class="ml-2">
-      <ToggleSwitch title="Location Lookup" bind:value={$Prefs.alwaysLocate} />
+      <!-- Turning it on is the moment to ask for permission; logging never nags for it -->
+      <ToggleSwitch
+        title="Location Lookup"
+        bind:value={$Prefs.alwaysLocate}
+        on:change={(evt) => evt.detail && locate().catch(() => {})}
+      />
     </div>
   </ListItem>
 

@@ -61,7 +61,7 @@
   import { registerChartOptionsListener } from './domains/usage/ChartOptionsStore'
   import { autoCleanupPlugins } from './domains/plugins/PluginCleanupStore'
   import Setup from './domains/setup/setup.svelte'
-  import locate from './modules/locate/locate'
+  import { locateQuietly } from './modules/locate/locate'
 
   
   // initiailze gestures
@@ -180,7 +180,7 @@
        */
       if ($Prefs.alwaysLocate) {
         // Get the Location
-        locate().catch((e) => console.warn('Error fetching initial onload location', e))
+        locateQuietly()
       }
 
       Storage.init().then(async () => {
